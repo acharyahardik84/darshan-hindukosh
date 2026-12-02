@@ -709,6 +709,149 @@ button.chip{ font:inherit; cursor:pointer; }
 .m-about h2{ margin-top:0; }
 .vs-list{ columns:2 18rem; column-gap:2rem; padding-left:1.6rem; margin:.6rem 0 0; }
 .vs-list li{ break-inside:avoid; margin:.15rem 0; }
+/* =================== TIMELINE: the River of Time =================== */
+.rv-page{ padding-bottom:0; }
+.rv-head{ display:flex; gap:1.25rem; align-items:flex-end; flex-wrap:wrap; justify-content:space-between; }
+.rv-head h1{ margin-bottom:.2rem; }
+.rv-tools{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:1rem 0 .4rem; }
+.rv-tools .lab{ font-size:.9rem; color:var(--muted); margin-right:.2rem; }
+.rv-chip{ font:inherit; font-size:.88rem; display:inline-flex; align-items:center; gap:.4rem; padding:.28rem .75rem; border-radius:999px; border:1px solid var(--rule); background:var(--surface); color:var(--ink); cursor:pointer; }
+.rv-chip i{ width:.65rem; height:.65rem; border-radius:50%; display:inline-block; }
+.rv-chip[aria-pressed="true"]{ background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on); }
+.rv-zoom{ display:inline-flex; align-items:center; border:1px solid var(--rule); border-radius:999px; overflow:hidden; background:var(--surface); }
+.rv-zoom button{ font:inherit; font-size:1.05rem; width:2.2rem; height:2rem; border:0; background:none; color:var(--ink); cursor:pointer; }
+.rv-zoom button:disabled{ opacity:.35; cursor:default; }
+.rv-zoom span{ font-size:.85rem; padding:0 .4rem; min-width:8.5rem; text-align:center; color:var(--muted); }
+
+.rv-stage{ --w1:#F3E6B5; --acc:#F6D77A; position:relative; margin:1rem 0 0; color:#F4ECE0;
+  background:radial-gradient(1200px 500px at 50% -80px, rgba(120,90,200,.25), transparent 70%), linear-gradient(180deg,#0C0A1F 0%,#141032 12%,#1C1606 30%,#0F1E22 52%,#0D1830 72%,#0A0D1C 100%);
+  border-radius:22px 22px 0 0; overflow:hidden; overflow:clip; }
+.rv-stage::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:radial-gradient(1.2px 1.2px at 12% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 3%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 71% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 11%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 13%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 22% 16%,#fff 50%,transparent 51%);
+  background-size:100% 1400px; background-repeat:no-repeat; }
+
+/* the ruler of ages: proportional to the yuga lengths */
+.rv-ruler{ position:sticky; top:0; z-index:6; display:flex; gap:3px; padding:.55rem .7rem .5rem; background:rgba(10,9,24,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-bottom:1px solid rgba(255,255,255,.08); }
+.rv-ruler button{ font:inherit; position:relative; border:0; cursor:pointer; color:#E9DFF2; background:rgba(255,255,255,.07); border-radius:7px; padding:.25rem .35rem .3rem; text-align:left; min-width:0; transition:background .3s, color .3s; }
+.rv-ruler button b{ display:block; font-size:.8rem; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rv-ruler button small{ display:block; font-size:.68rem; opacity:.7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rv-ruler button::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px; border-radius:3px; background:var(--rc); opacity:.5; }
+.rv-ruler button.on{ background:var(--rc); color:#160F1E; }
+.rv-ruler button.on::after{ opacity:0; }
+.rv-ruler .rv-rnow{ flex:0 0 auto; background:rgba(255,185,56,.15); color:#FFD27A; }
+.rv-ruler .rv-rnow b::before{ content:"● "; color:#FFB938; }
+
+.rv-flow{ position:relative; padding:1.5rem 0 5rem; min-height:60vh; }
+.rv-svg{ position:absolute; left:0; top:0; width:100%; pointer-events:none; overflow:visible; }
+.rv-ripple{ fill:none; stroke:rgba(255,255,255,.55); stroke-width:1.2; stroke-linecap:round; stroke-dasharray:2 26; animation:rvflow 3.2s linear infinite; }
+.rv-ripple.b{ stroke-dasharray:1 38; stroke-width:1.6; animation-duration:4.6s; opacity:.6; }
+.rv-thread{ fill:none; stroke:#FFD27A; stroke-width:2.2; stroke-dasharray:6 6; filter:drop-shadow(0 0 4px rgba(255,200,90,.8)); animation:rvflow 2.4s linear infinite; }
+.rv-jetty{ stroke:rgba(255,255,255,.22); stroke-width:1; stroke-dasharray:3 4; }
+@keyframes rvflow{ to{ stroke-dashoffset:-56; } }
+
+/* reach banners */
+.rv-reach{ position:relative; z-index:2; margin:2.5rem auto 2rem; width:min(36rem, calc(100% - 2rem)); text-align:center; padding:1.3rem 1.2rem 1.2rem; border-radius:20px;
+  background:linear-gradient(180deg, rgba(14,12,32,.78), rgba(14,12,32,.9)); border:1px solid color-mix(in srgb, var(--rc) 55%, transparent); box-shadow:0 0 0 6px rgba(0,0,0,.18), 0 20px 60px -20px color-mix(in srgb, var(--rc) 60%, transparent); }
+.rv-reach:first-child{ margin-top:.5rem; }
+.rv-reach .scape{ display:block; width:100%; height:54px; margin:-.4rem 0 .4rem; }
+.rv-reach .rd{ font-family:var(--deva); font-size:1.35rem; color:var(--rc); margin:0; line-height:1.3; }
+.rv-reach h2{ font-size:1.7rem; margin:.1rem 0 .2rem; color:#FFF6EA; }
+.rv-reach .sub{ margin:0; color:#E2D6C9; font-size:.98rem; }
+.rv-reach .len{ display:inline-block; margin:.6rem 0 .5rem; font-size:.82rem; letter-spacing:.02em; padding:.15rem .7rem; border-radius:999px; background:color-mix(in srgb, var(--rc) 22%, transparent); color:var(--rc); }
+.rv-reach p.x{ margin:.2rem auto 0; max-width:30rem; color:#D9CDC0; font-size:.98rem; }
+.rv-legs{ display:inline-flex; gap:5px; margin-left:.4rem; vertical-align:middle; }
+.rv-legs i{ width:7px; height:16px; border-radius:3px; background:var(--rc); }
+.rv-legs i.off{ background:rgba(255,255,255,.14); }
+
+/* events */
+.rv-ev{ position:relative; z-index:3; min-height:78px; padding:.45rem 0; }
+.rv-ev[hidden]{ display:none; }
+.rv-hit{ all:unset; box-sizing:border-box; display:block; width:100%; min-height:72px; cursor:pointer; position:relative; }
+.rv-node{ position:absolute; top:.2rem; width:58px; height:58px; margin-left:-29px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 40%, #FFFBF2 0 52%, color-mix(in srgb, var(--sc) 30%, #FFF4E0) 53% 100%); border:3px solid var(--sc);
+  box-shadow:0 0 0 4px rgba(10,10,25,.55), 0 0 0 rgba(255,190,80,0); transition:transform .35s cubic-bezier(.2,.8,.2,1.2), box-shadow .6s; }
+.rv-node svg{ width:40px; height:40px; }
+.rv-ev.k1 .rv-node{ width:70px; height:70px; margin-left:-35px; top:-.1rem; }
+.rv-ev.k1 .rv-node svg{ width:50px; height:50px; }
+.rv-ev.k3 .rv-node{ width:46px; height:46px; margin-left:-23px; top:.5rem; }
+.rv-ev.k3 .rv-node svg{ width:30px; height:30px; }
+.rv-ev.lit .rv-node{ box-shadow:0 0 0 4px rgba(10,10,25,.55), 0 0 26px 6px color-mix(in srgb, var(--sc) 55%, #FFB938); }
+.rv-card{ display:block; position:relative; width:min(25rem, calc(50% - 7rem)); padding:.6rem .85rem .65rem; border-radius:14px; background:rgba(255,250,240,.06); border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); transition:background .3s, border-color .3s, transform .35s, opacity .5s; opacity:.0; transform:translateY(10px); }
+.rv-ev.seen .rv-card{ opacity:1; transform:none; }
+.rv-ev.L .rv-card{ margin-left:auto; margin-right:calc(50% + 5.5rem); text-align:right; }
+.rv-ev.R .rv-card{ margin-left:calc(50% + 5.5rem); }
+@media (min-width:761px){ .rv-ev + .rv-ev{ margin-top:-1.4rem; } }
+.rv-hit:hover .rv-card,.rv-hit:focus-visible .rv-card{ background:rgba(255,250,240,.13); border-color:color-mix(in srgb, var(--sc) 70%, #fff); }
+.rv-hit:hover .rv-node,.rv-hit:focus-visible .rv-node{ transform:scale(1.12); }
+.rv-hit:focus-visible{ outline:none; }
+.rv-hit:focus-visible .rv-card{ outline:3px solid #FFB938; outline-offset:2px; }
+.rv-pill{ display:inline-block; font-size:.74rem; letter-spacing:.03em; padding:.05rem .55rem; border-radius:999px; background:color-mix(in srgb, var(--sc) 35%, transparent); color:#FFF1DE; }
+.rv-t{ display:block; font-size:1.06rem; font-weight:700; line-height:1.25; margin:.25rem 0 .1rem; color:#FFF8EE; }
+.rv-ev.k1 .rv-t{ font-size:1.2rem; }
+.rv-d{ display:block; font-family:var(--deva); color:color-mix(in srgb, var(--sc) 45%, #FFE7C2); font-size:.95rem; line-height:1.35; }
+.rv-ev.dim{ opacity:.28; filter:saturate(.3); }
+.rv-ev.dim .rv-node{ box-shadow:0 0 0 4px rgba(10,10,25,.55); }
+.rv-ev.rv-now .rv-node{ animation:rvbeat 2.4s ease-in-out infinite; }
+@keyframes rvbeat{ 50%{ box-shadow:0 0 0 4px rgba(10,10,25,.55), 0 0 40px 14px rgba(255,185,56,.75); } }
+.rv-end{ position:relative; z-index:2; text-align:center; color:#E6D9C6; padding:1rem 1.5rem 0; max-width:34rem; margin:0 auto; font-size:.98rem; }
+.rv-end b{ color:#FFD27A; }
+.rv-help{ font-size:.9rem; color:var(--muted); margin:.3rem 0 0; }
+
+/* the detail sheet */
+.rv-sheet{ position:fixed; z-index:60; top:0; right:0; bottom:0; width:min(30rem, 100%); background:var(--surface); color:var(--ink); box-shadow:-20px 0 60px rgba(0,0,0,.35);
+  transform:translateX(105%); transition:transform .45s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; }
+.rv-sheet.open{ transform:none; }
+.rv-shade{ position:fixed; inset:0; z-index:59; background:rgba(10,6,20,.45); opacity:0; pointer-events:none; transition:opacity .4s; }
+.rv-shade.open{ opacity:1; pointer-events:auto; }
+.rv-sh-top{ display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; border-bottom:1px solid var(--rule); }
+.rv-sh-top .grow{ flex:1; font-size:.85rem; color:var(--muted); }
+.rv-sh-top button{ font:inherit; border:1px solid var(--rule); background:var(--bg); color:var(--ink); border-radius:10px; min-width:2.4rem; height:2.2rem; cursor:pointer; font-size:1rem; }
+.rv-sh-body{ overflow:auto; padding:1.1rem 1.25rem 2rem; -webkit-overflow-scrolling:touch; }
+.rv-sh-hero{ display:flex; gap:1rem; align-items:center; margin-bottom:.6rem; }
+.rv-sh-hero .arch{ width:84px; height:100px; flex:0 0 auto; }
+.rv-sh-hero h2{ font-size:1.45rem; margin:.25rem 0 .1rem; }
+.rv-sh-hero .dv{ font-family:var(--deva); color:var(--accent); font-size:1.1rem; margin:0; }
+.rv-sh-hero .st{ font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0; }
+.rv-when{ margin:.8rem 0 1rem; border:1px solid var(--rule); border-radius:12px; overflow:hidden; }
+.rv-when div{ display:grid; grid-template-columns:7.2rem 1fr; gap:.6rem; padding:.55rem .75rem; font-size:.95rem; line-height:1.45; }
+.rv-when div + div{ border-top:1px solid var(--rule); }
+.rv-when dt{ font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding-top:.15rem; }
+.rv-when dd{ margin:0; }
+.rv-when .alt dd{ font-style:italic; }
+.rv-sh-body h3{ font-size:1rem; margin:1.2rem 0 .5rem; }
+.rv-links{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.rv-links a{ font-size:.9rem; text-decoration:none; padding:.22rem .7rem; border-radius:999px; background:var(--chip); color:var(--ink); border:1px solid transparent; }
+.rv-links a:hover{ border-color:var(--accent); }
+.rv-links a small{ color:var(--muted); margin-right:.3rem; }
+.rv-near{ list-style:none; padding:0; margin:0; }
+.rv-near li{ margin:.2rem 0; }
+.rv-near a{ text-decoration:none; }
+.rv-near small{ color:var(--muted); }
+
+@media (max-width:760px){
+  .rv-ruler{ padding:.45rem .45rem; gap:2px; }
+  .rv-ruler button small{ display:none; }
+  .rv-ruler button[data-rr="kalpa"]{ flex-grow:1.3 !important; }
+  .rv-ruler button b{ font-size:.72rem; }
+  .rv-ev.L .rv-card,.rv-ev.R .rv-card{ margin-left:4.4rem; margin-right:.6rem; width:auto; text-align:left; }
+  .rv-ev{ min-height:64px; }
+  .rv-node{ width:50px; height:50px; margin-left:-25px; }
+  .rv-node svg{ width:34px; height:34px; }
+  .rv-ev.k1 .rv-node{ width:58px; height:58px; margin-left:-29px; }
+  .rv-ev.k1 .rv-node svg{ width:42px; height:42px; }
+  .rv-ev.k3 .rv-node{ width:40px; height:40px; margin-left:-20px; }
+  .rv-ev.k3 .rv-node svg{ width:26px; height:26px; }
+  .rv-reach{ margin-left:3.6rem; width:auto; margin-right:.6rem; text-align:left; }
+  .rv-reach p.x{ margin-left:0; }
+  .rv-sheet{ top:auto; width:100%; height:86vh; border-radius:20px 20px 0 0; transform:translateY(105%); box-shadow:0 -20px 60px rgba(0,0,0,.35); }
+  .rv-zoom span{ min-width:6.8rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .rv-ripple,.rv-thread,.rv-ev.rv-now .rv-node{ animation:none; }
+  .rv-card,.rv-sheet,.rv-node{ transition:none; }
+  .rv-card{ opacity:1; transform:none; }
+}
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -721,6 +864,7 @@ button.chip{ font:inherit; cursor:pointer; }
   <nav class="nav" aria-label="Main">
     <a href="#/" data-tab="home">Home</a>
     <a href="#/about" data-tab="about">About Darshan</a>
+    <a href="#/timeline" data-tab="timeline">Timeline</a>
     <a href="#/gita" data-tab="gita">Gītā</a>
     <a href="#/scriptures" data-tab="scriptures">Scriptures &amp; books</a>
     <a href="#/concepts" data-tab="concepts">Concepts</a>
@@ -1140,7 +1284,7 @@ tag:"Vast cycles of creation, the four ages and the Trimūrti",
 f:[["The four yugas","Satya, Tretā, Dvāpara, Kali"],["Kali yuga began","3102 BCE, by tradition"],["Day of Brahmā","One kalpa: 4.32 billion years"],["Trimūrti","Brahmā, Viṣṇu, Śiva"]],
 sec:[
 ["Cyclical time","Where many traditions see time as a line from creation to an end, Hindu thought sees it as vast repeating cycles. Universes arise, flourish and dissolve, again and again, like the breathing in and out of God. The astronomer Carl Sagan remarked that Hindu cosmology is the only religious tradition whose time scales roughly match those of modern cosmology."],
-["The four ages (yugas)","Each great cycle (mahāyuga) contains four ages, with dharma declining in each, like a bull standing on four, then three, two and finally one leg:\n- Satya (Kṛta) yuga: the age of truth, the longest and most virtuous.\n- Tretā yuga: the age of [[rama|Rāma]].\n- Dvāpara yuga: the age of [[krishna|Kṛṣṇa]] and the Mahābhārata.\n- Kali yuga: our present age of conflict, said to last 432,000 years. By tradition it began in 3102 BCE, when Kṛṣṇa left the world."],
+["The four ages (yugas)","Each great cycle (mahāyuga) contains four ages, with dharma declining in each, like a bull standing on four, then three, two and finally one leg:\n- Satya (Kṛta) yuga: the age of truth, the longest and most virtuous.\n- Tretā yuga: the age of [[rama|Rāma]].\n- Dvāpara yuga: the age of [[krishna|Kṛṣṇa]] and the Mahābhārata.\n- Kali yuga: our present age of conflict, said to last 432,000 years. By tradition it began in 3102 BCE, when Kṛṣṇa left the world.\nFloat through all four ages, moment by moment, on the [[timeline|River of Time]]."],
 ["The Trimūrti","Three great functions of the divine are often personified as Brahmā who creates, [[vishnu|Viṣṇu]] who preserves, and [[shiva|Śiva]] who dissolves. Each major tradition sees its own supreme deity as the source of all three."],
 ["The Hindu calendar","Festivals follow a lunisolar calendar of twelve months, each with a bright (waxing) and dark (waning) fortnight of fifteen lunar days (tithis). That is why [[diwali|Dīpāvalī]] or [[holi|Holī]] fall on different Western dates each year, while solar festivals such as [[makar-sankranti|Makar Saṅkrānti]] stay close to fixed dates. Learn to read one step by step, with today’s pañcāṅga worked out live: [[hindu-calendar|The Hindu calendar]]."]],
 v:[["Hindu cosmology and time","Hindu cosmology yugas kalpa explained"],["Carl Sagan on Hindu cosmology","Carl Sagan Cosmos Hindu cosmology"]],
@@ -4213,7 +4357,7 @@ const SECTIONS = [
   {id:"practices",name:"Practices",dev:"आचार",em:"thali",col:"#D39B1F",blurb:"How Hindus worship and live their faith: pūjā and āratī, fire rituals, rites of passage, pilgrimage, temples and fasting."},
   {id:"learning",name:"Scholars and science",dev:"विद्या",em:"astro",col:"#0E6E7E",blurb:"The great universities of ancient India and the scholars, mathematicians, doctors and scientists who taught there."}
 ];
-const PAGES = ["relations","aarti","watch","gita","temples","names","yoga","sources","about","manusmriti"];
+const PAGES = ["relations","aarti","watch","gita","temples","names","yoga","sources","about","manusmriti","timeline"];
 const ACATS = [
   ["morning","Morning","प्रातः स्मरण","sun"],["study","Before study","विद्या","book"],["meal","Before meals","भोजन मन्त्र","leaf"],
   ["evening","Evening lamp","संध्या दीप","diya"],["aarti","Aartis","आरती","thali"],["sleep","Before sleep","शयन","moon"],
@@ -4329,6 +4473,7 @@ function rich(s){
     if (a.startsWith("sch:")) return `<a class="schlink" href="#/learning/${a.slice(4)}">${b}</a>`;
     if (a.startsWith("tm:")) return `<a class="tmlink" href="#/temples/${a.slice(3)}">${b}</a>`;
     if (a.startsWith("b:")) return `<a class="bklink" href="#/scriptures/${a.slice(2)}">${b}</a>`;
+    if (a.startsWith("fe:")) return `<a class="felink" href="#/festivals/${a.slice(3)}">${b}</a>`;
     if (a.startsWith("g:")) return `<a class="glink" href="#/gita/${a.slice(2).replace(".","/")}">${b}</a>`;
     if (PAGES.includes(a) || SECTIONS.some(s => s.id === a)) return `<a href="#/${a}">${b}</a>`;
     return `<a href="#/t/${a}">${b}</a>`;
@@ -4761,6 +4906,224 @@ document.addEventListener("click", e => {
   const txt = `${x.sa.join("\n")}\n\n${x.ia.join("\n")}\n\n${x.en}\n\nManusmṛti ${c}.${x.v}`;
   try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }, () => {}); } catch (err) {}
 });
+/* =================== TIMELINE: the River of Time =================== */
+const RV = {data:null, p:null, err:false, by:{}, order:[], zoom:3, strand:"", sel:null, ro:null, io:null, raf:0, w:0};
+const RV_REACH_COL = {kalpa:"#B9A6FF", satya:"#F6D77A", treta:"#9FD6C8", dvapara:"#86B8E8", kali:"#FFB938"};
+const RV_WATER = {kalpa:["#6C5BD0",.9], satya:["#F3E2A6",1], treta:["#BFE3DA",.82], dvapara:["#7FB3E3",.62], kali:["#3F6FC0",.42]};
+const RV_LEGS = {kalpa:4, satya:4, treta:3, dvapara:2, kali:1};
+const RV_RULE = [["kalpa","Kalpa","Brahmā’s day",.8],["satya","Satya","1,728,000 yrs",4],["treta","Tretā","1,296,000 yrs",3],["dvapara","Dvāpara","864,000 yrs",2],["kali","Kali","432,000 yrs",1]];
+const RV_ZOOM = ["","Key moments only","Major moments","Every moment"];
+function rvLoad(){
+  if (RV.p) return RV.p;
+  RV.p = fetch("data/timeline.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { RV.data = d; d.events.forEach(e => RV.by[e.id] = e); })
+    .catch(() => { RV.err = true; RV.p = null; })
+    .then(() => { if (location.hash.replace(/^#\/?/, "").split("/")[0] === "timeline") route(); });
+  return RV.p;
+}
+function rvScape(id, col){
+  const c = col, o = 'opacity=".9"';
+  if (id === "kalpa") return `<svg class="scape" viewBox="0 0 300 54" aria-hidden="true"><circle cx="150" cy="30" r="16" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="150" cy="30" r="26" fill="none" stroke="${c}" stroke-width="1" opacity=".5"/><circle cx="150" cy="30" r="5" fill="${c}"/>${[[40,14],[80,36],[110,10],[200,12],[230,40],[265,20],[20,40],[285,44]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("")}<path d="M150 4v6M150 50v-6M124 30h6M176 30h-6" stroke="${c}" stroke-width="1.5"/></svg>`;
+  if (id === "satya") return `<svg class="scape" viewBox="0 0 300 54" aria-hidden="true"><path d="M0 54L40 22L62 36L100 6L134 34L160 18L196 44L230 12L262 34L300 20V54Z" fill="${c}" ${o} opacity=".35"/><path d="M100 6l10 9l-6 -2l-8 4zM230 12l9 8l-6-1l-7 3z" fill="#fff"/><circle cx="262" cy="10" r="6" fill="${c}"/></svg>`;
+  if (id === "treta") return `<svg class="scape" viewBox="0 0 300 54" aria-hidden="true">${[10,38,66,94,206,234,262,290].map((x,i) => `<path d="M${x} 54V${40-i%3*4}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${30-i%3*4}" r="${11-i%2*2}" fill="${c}" opacity=".45"/>`).join("")}<path d="M120 54V30L150 12L180 30V54Z" fill="${c}" opacity=".6"/><path d="M150 12V4" stroke="${c}" stroke-width="2"/><path d="M150 4l8 3l-8 3z" fill="${c}"/></svg>`;
+  if (id === "dvapara") return `<svg class="scape" viewBox="0 0 300 54" aria-hidden="true"><path d="M0 46Q25 38 50 46T100 46T150 46T200 46T250 46T300 46V54H0Z" fill="${c}" opacity=".4"/><path d="M110 44V24h10V16h10v8h6V10l14-8l14 8v14h6V16h10v8h10V44Z" fill="${c}" opacity=".6"/><path d="M40 30a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M52 18v24M40 30h24" stroke="${c}" stroke-width="1.6" fill="none"/><path d="M236 40c10-22 26-22 36 0" stroke="${c}" stroke-width="2" fill="none"/></svg>`;
+  return `<svg class="scape" viewBox="0 0 300 54" aria-hidden="true"><path d="M0 54V40h30V30l10-8l10 8v10h20V24l14-14l14 14v16h18V34h8v6h20V16l16-14l16 14v24h20V34h8v6h18V24l14-14l14 14v16h20V30l10-8l10 8v10h12V54Z" fill="${c}" opacity=".45"/>${[42,98,164,236,276].map(x => `<path d="M${x} 50c-4-3-4-6 0-9c4 3 4 6 0 9z" fill="#FFB938"/>`).join("")}</svg>`;
+}
+function rvLegs(n){ return `<span class="rv-legs" aria-label="Dharma stands on ${n} leg${n>1?"s":""}">${[0,1,2,3].map(i => `<i class="${i<n?"":"off"}"></i>`).join("")}</span>`; }
+function pageTimeline(id){
+  if (!RV.data){
+    if (!RV.err) rvLoad();
+    return `<section class="wrap page"><h1>River of Time</h1><p class="lede">${RV.err ? `The timeline could not be loaded. <a href="#/timeline" onclick="RV.err=false">Try again</a>.` : "Loading the river…"}</p></section>`;
+  }
+  const d = RV.data, S = d.strands;
+  const evs = d.events.slice();
+  const byR = {}; d.reaches.forEach(r => byR[r.id] = []);
+  evs.forEach(e => byR[e.r].push(e));
+  byR.kali.sort((a,b) => a.y - b.y);
+  RV.order = []; let side = 0;
+  const body = d.reaches.map(r => {
+    const col = RV_REACH_COL[r.id];
+    const items = byR[r.id].map(e => {
+      RV.order.push(e.id); side++;
+      const pill = e.p || d.strands[e.k][0];
+      return `<div class="rv-ev k${e.i} ${side%2 ? "R" : "L"}${e.id==="now" ? " rv-now" : ""}" id="rv-${e.id}" data-ev="${e.id}" data-k="${e.k}" data-i="${e.i}" style="--sc:${e.c}">
+        <button class="rv-hit" type="button" data-rv="${e.id}" aria-label="${esc(e.t)}, ${esc(pill)}. Open details">
+          <span class="rv-node">${emblem(e.em)}</span>
+          <span class="rv-card"><span class="rv-pill">${esc(pill)}</span><span class="rv-t">${esc(e.t)}</span><span class="rv-d" lang="${/[஀-௿ఀ-೿਀-੿]/.test(e.d) ? "ta" : "sa"}">${esc(e.d)}</span></span>
+        </button></div>`;
+    }).join("");
+    return `<section class="rv-reach" id="rvr-${r.id}" data-reach="${r.id}" style="--rc:${col}">${rvScape(r.id, col)}
+        <p class="rd" lang="sa">${esc(r.d)}</p><h2>${esc(r.t)}</h2>
+        <p class="sub">${esc(r.sub)}${rvLegs(RV_LEGS[r.id])}</p>
+        <span class="len">${esc(r.len)}</span><p class="x">${esc(r.x)}</p></section>${items}`;
+  }).join("");
+  const chips = `<button type="button" class="rv-chip" data-rvk="" aria-pressed="${!RV.strand}">All threads</button>` +
+    Object.entries(S).map(([k,[n,c]]) => `<button type="button" class="rv-chip" data-rvk="${k}" aria-pressed="${RV.strand===k}"><i style="background:${c}"></i>${esc(n)}</button>`).join("");
+  const ruler = RV_RULE.map(([id,n,len,f]) => `<button type="button" data-rvjump="rvr-${id}" data-rr="${id}" style="flex:${f} 1 0;--rc:${RV_REACH_COL[id]}"><b>${n}</b><small>${len}</small></button>`).join("") +
+    `<button type="button" class="rv-rnow" data-rvjump="rv-now" style="--rc:#FFB938"><b>Now</b><small>2026</small></button>`;
+  return `<section class="rv-page">
+    <div class="wrap page" style="padding-bottom:0">
+      <p class="crumb"><a href="#/">Home</a> / River of Time</p>
+      <div class="rv-head"><div>
+        <p class="page-dev" lang="sa">कालनदी</p>
+        <h1>River of Time</h1>
+        <p class="lede">Float down the ages, from the dawn of a kalpa through Satya, Tretā, Dvāpara and Kali Yuga to today. Each lamp is a moment. Tap or double-click one to see when tradition and historians place it, the story, and the people, books and festivals linked to it.</p>
+      </div></div>
+      <div class="rv-tools" role="group" aria-label="Follow a thread"><span class="lab">Follow a thread:</span>${chips}</div>
+      <div class="rv-tools"><span class="lab">Zoom:</span><span class="rv-zoom"><button type="button" data-rvz="-1" aria-label="Show fewer moments">−</button><span id="rvzl" aria-live="polite">${RV_ZOOM[RV.zoom]}</span><button type="button" data-rvz="1" aria-label="Show more moments">+</button></span></div>
+      <p class="rv-help">The river narrows age by age, as the Purāṇas say dharma loses a leg in each yuga. Dates from tradition and from historians are both shown; independent researchers’ dates are credited to them. See <a href="#/sources">how this site handles different views</a>.</p>
+    </div>
+    <div class="rv-stage" id="rvstage">
+      <nav class="rv-ruler" aria-label="Jump to an age">${ruler}</nav>
+      <div class="rv-flow" id="rvflow"><svg class="rv-svg" id="rvsvg" aria-hidden="true"></svg>${body}
+        <p class="rv-end">The Purāṇas say the wheel turns on: after Kali comes a new <b>Satya Yuga</b>. Something missing from the river? <a href="mailto:darshan.hindukosh@gmail.com?subject=Darshan%20timeline" style="color:#FFD27A">Suggest a moment</a>.</p>
+      </div>
+    </div>
+    <div class="rv-shade" id="rvshade"></div>
+    <aside class="rv-sheet" id="rvsheet" role="dialog" aria-modal="true" aria-labelledby="rvsh-h" hidden></aside>
+  </section>`;
+}
+function rvX(y, W, mob){ const A = mob ? 5 : 26, base = mob ? 30 : W/2; return base + A*Math.sin(y/190) + (mob ? 0 : 9*Math.sin(y/67+1)); }
+function rvLayout(){
+  const flow = $("#rvflow"), svg = $("#rvsvg"); if (!flow || !svg) return;
+  const W = flow.clientWidth, H = flow.scrollHeight, mob = W < 760;
+  const fr = flow.getBoundingClientRect();
+  // reach boundaries (in flow coordinates)
+  const reaches = [...flow.querySelectorAll(".rv-reach")].map(el => ({id:el.dataset.reach, y:el.getBoundingClientRect().top - fr.top}));
+  const widthAt = y => { let r = reaches[0]; for (const q of reaches) if (y >= q.y - 60) r = q; return r; };
+  const wBase = {kalpa:60, satya:64, treta:48, dvapara:36, kali:24};
+  const sc = mob ? .55 : 1;
+  // smooth width: interpolate between reaches over 160px
+  const wAt = y => { let prev = null, cur = reaches[0]; for (const q of reaches){ if (y >= q.y - 80){ prev = cur; cur = q; } } const w = wBase[cur.id]*sc; if (!prev || prev === cur) return w; const t = Math.min(1, (y - (cur.y - 80))/160); return wBase[prev.id]*sc*(1-t) + w*t; };
+  const step = 14, L = [], R = [], C = [];
+  for (let y = 0; y <= H; y += step){ const x = rvX(y, W, mob), w = wAt(y) * (1 + .08*Math.sin(y/53)); L.push([x - w/2, y]); R.push([x + w/2, y]); C.push([x, y]); }
+  const pts = a => a.map(([x,y],i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join("");
+  const bank = "M" + L.map(([x,y]) => x.toFixed(1)+" "+y.toFixed(1)).join("L") + "L" + R.reverse().map(([x,y]) => x.toFixed(1)+" "+y.toFixed(1)).join("L") + "Z";
+  const stops = reaches.map(q => { const [c,o] = RV_WATER[q.id]; const p = Math.max(0, Math.min(1, q.y/H)); return `<stop offset="${p.toFixed(4)}" stop-color="${c}" stop-opacity="${o}"/>`; }).join("") + `<stop offset="1" stop-color="#FFB938" stop-opacity=".55"/>`;
+  const off = d => pts(C.map(([x,y]) => [x + d, y]));
+  // node positions and jetties
+  let jet = "", thread = [];
+  flow.querySelectorAll(".rv-ev:not([hidden])").forEach(ev => {
+    const node = ev.querySelector(".rv-node"), card = ev.querySelector(".rv-card");
+    const top = ev.getBoundingClientRect().top - fr.top;
+    const ny = top + (node.offsetTop || 0) + node.offsetHeight/2;
+    const x = rvX(ny, W, mob); node.style.left = x + "px";
+    const cr = card.getBoundingClientRect(); const cy = cr.top - fr.top + Math.min(26, cr.height/2);
+    const cx = ev.classList.contains("L") && !mob ? cr.right - fr.left : cr.left - fr.left;
+    jet += `<path class="rv-jetty" d="M${x.toFixed(1)} ${ny.toFixed(1)}L${cx.toFixed(1)} ${cy.toFixed(1)}"/>`;
+    if (RV.strand && ev.dataset.k === RV.strand) thread.push([x, ny]);
+  });
+  const diyas = matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : [0,1,2,3,4,5].map(i => `<g opacity=".95"><path d="M-7 0q7 7 14 0z" fill="#C9772B"/><path d="M0-1c3-4 3-7 0-11c-3 4-3 7 0 11z" fill="#FFC43A"><animate attributeName="opacity" values="1;.6;1" dur="${1+i*.13}s" repeatCount="indefinite"/></path><circle r="9" cy="-4" fill="#FFB938" opacity=".25"/><animateMotion dur="${Math.round(H/22)}s" begin="-${Math.round(i*H/22/6)}s" repeatCount="indefinite" path="${off(0)}"/></g>`).join("");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  svg.innerHTML = `<defs><linearGradient id="rvw" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${stops}</linearGradient>
+      <filter id="rvglow" x="-50%" y="-5%" width="200%" height="110%"><feGaussianBlur stdDeviation="${mob?6:12}"/></filter></defs>
+    <path d="${bank}" fill="url(#rvw)" filter="url(#rvglow)" opacity=".75"/>
+    <path d="${bank}" fill="url(#rvw)"/>
+    <path class="rv-ripple" d="${off(-wBase.kali*sc*.22)}"/><path class="rv-ripple b" d="${off(wBase.kali*sc*.18)}"/><path class="rv-ripple" d="${off(2)}" style="animation-duration:2.6s"/>
+    ${jet}${diyas}
+    ${thread.length > 1 ? `<path class="rv-thread" d="${pts(thread)}"/>` : ""}`;
+}
+function rvApply(){
+  const flow = $("#rvflow"); if (!flow) return;
+  flow.querySelectorAll(".rv-ev").forEach(ev => {
+    ev.hidden = +ev.dataset.i > RV.zoom && !(RV.strand && ev.dataset.k === RV.strand && RV.zoom > 1);
+    ev.classList.toggle("dim", !!RV.strand && ev.dataset.k !== RV.strand);
+  });
+  // re-alternate sides among visible events
+  let s = 0; flow.querySelectorAll(".rv-ev:not([hidden])").forEach(ev => { s++; ev.classList.toggle("R", s%2===1); ev.classList.toggle("L", s%2===0); });
+  document.querySelectorAll("[data-rvk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rvk === RV.strand)));
+  const zl = $("#rvzl"); if (zl) zl.textContent = RV_ZOOM[RV.zoom];
+  document.querySelectorAll("[data-rvz]").forEach(b => b.disabled = (+b.dataset.rvz < 0 && RV.zoom <= 1) || (+b.dataset.rvz > 0 && RV.zoom >= 3));
+  rvLayout();
+}
+function rvTokenLink(tok){
+  let href = "", lab = "", kind = "";
+  if (tok.startsWith("r:")){ const p = PE[tok.slice(2)]; if (!p) return ""; href = "#/relations/person/" + p.id; lab = p.n; kind = "Family tree"; }
+  else if (tok.startsWith("b:")){ const b = BBY[tok.slice(2)]; if (!b) return ""; href = "#/scriptures/" + b[0]; lab = b[1]; kind = "Book"; }
+  else if (tok.startsWith("fe:")){ const f = FESTLIST.find(x => x[0] === tok.slice(3)); if (!f) return ""; href = "#/festivals/" + f[0]; lab = f[1]; kind = "Festival"; }
+  else if (tok.startsWith("sch:")){ const s = SCHOLARS.find(x => x[0] === tok.slice(4)); if (!s) return ""; href = "#/learning/" + s[0]; lab = s[1]; kind = "Scholar"; }
+  else if (tok.startsWith("p:")){ const p = PBY[tok.slice(2)]; if (!p) return ""; href = "#/aarti/p/" + p.id; lab = p.t; kind = "Prayer"; }
+  else if (tok.startsWith("g:")){ href = "#/gita/" + tok.slice(2).replace(".","/"); lab = "Gītā " + tok.slice(2); kind = "Verse"; }
+  else if (TBY[tok]){ href = "#/t/" + tok; lab = TBY[tok].t; kind = "Topic"; }
+  else { const sec = SECTIONS.find(s => s.id === tok); href = "#/" + tok; lab = sec ? sec.name : tok.charAt(0).toUpperCase() + tok.slice(1); kind = "Page"; }
+  return `<a href="${href}"><small>${kind}</small>${esc(lab)}</a>`;
+}
+function rvOpen(id, focus = true){
+  const e = RV.by[id], sh = $("#rvsheet"); if (!e || !sh) return;
+  RV.sel = id;
+  const i = RV.order.indexOf(id), prev = RV.by[RV.order[i-1]], next = RV.by[RV.order[i+1]];
+  const reach = RV.data.reaches.find(r => r.id === e.r);
+  const row = (k, v, cls="") => v ? `<div class="${cls}"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+  const near = RV.order.slice(Math.max(0,i-2), i+3).filter(x => x !== id).map(x => RV.by[x]);
+  sh.innerHTML = `<div class="rv-sh-top"><button type="button" data-rvgo="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} aria-label="Earlier moment">↑</button><button type="button" data-rvgo="${next ? next.id : ""}" ${next ? "" : "disabled"} aria-label="Later moment">↓</button><span class="grow">${esc(reach.t)} · ${i+1} of ${RV.order.length}</span><button type="button" data-rvclose aria-label="Close">✕</button></div>
+    <div class="rv-sh-body">
+      <div class="rv-sh-hero">${arch(e.em, e.c)}<div><p class="st">${esc(RV.data.strands[e.k][0])}</p><h2 id="rvsh-h" tabindex="-1">${esc(e.t)}</h2><p class="dv" lang="sa">${esc(e.d)}</p></div></div>
+      <dl class="rv-when">${row("Tradition", e.w)}${row("Historians", e.h)}${row("Researchers", e.a, "alt")}${!e.w && !e.h ? row("When", e.p || reach.t) : ""}</dl>
+      ${blocks(e.x)}
+      <h3>Connected across Darshan</h3><div class="rv-links">${e.l.map(rvTokenLink).join("")}</div>
+      <h3>Watch</h3>${vidList([[e.t, e.v]])}
+      <h3>Nearby on the river</h3><ul class="rv-near">${near.map(n => `<li><a href="#/timeline/${n.id}" data-rvgo="${n.id}">${esc(n.t)}</a> <small>${esc(n.p || RV.data.reaches.find(r => r.id === n.r).t)}</small></li>`).join("")}</ul>
+    </div>`;
+  sh.hidden = false; requestAnimationFrame(() => { sh.classList.add("open"); $("#rvshade").classList.add("open"); });
+  const want = "#/timeline/" + id; if (location.hash !== want) history.replaceState(null, "", want);
+  document.title = e.t + " | River of Time | Darshan Hindu Kosh";
+  document.querySelectorAll(".rv-ev.sel").forEach(x => x.classList.remove("sel"));
+  const ev = document.getElementById("rv-" + id); if (ev){ ev.classList.add("sel", "seen", "lit"); if (ev.hidden){ ev.hidden = false; rvLayout(); } }
+  if (focus){ const h = $("#rvsh-h"); if (h) h.focus({preventScroll:true}); }
+  langAfterRoute();
+}
+function rvClose(){
+  const sh = $("#rvsheet"); if (!sh || sh.hidden) return;
+  sh.classList.remove("open"); const s = $("#rvshade"); if (s) s.classList.remove("open");
+  setTimeout(() => { if (!sh.classList.contains("open")) sh.hidden = true; }, 450);
+  if (location.hash.startsWith("#/timeline/")) history.replaceState(null, "", "#/timeline");
+  const btn = RV.sel && document.querySelector(`[data-rv="${RV.sel}"]`); if (btn) btn.focus({preventScroll:true});
+  RV.sel = null;
+}
+function rvAfter(id){
+  if (!RV.data) return;
+  rvApply();
+  const flow = $("#rvflow");
+  if (RV.ro) RV.ro.disconnect();
+  let lastW = flow.clientWidth;
+  RV.ro = new ResizeObserver(() => { if (Math.abs(flow.clientWidth - lastW) > 2){ lastW = flow.clientWidth; cancelAnimationFrame(RV.raf); RV.raf = requestAnimationFrame(rvLayout); } });
+  RV.ro.observe(flow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($("#rvflow")) rvLayout(); });
+  if (RV.io) RV.io.disconnect();
+  RV.io = new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting){ x.target.classList.add("seen"); if (x.intersectionRatio > .6) x.target.classList.add("lit"); }
+  }), {rootMargin:"0px 0px -15% 0px", threshold:[0, .6]});
+  flow.querySelectorAll(".rv-ev").forEach(el => RV.io.observe(el)); rvRuler();
+  if (id && RV.by[id]){ const el = document.getElementById("rv-" + id); if (el) el.scrollIntoView({block:"center"}); rvOpen(id, false); }
+}
+function rvRuler(){
+  const rs = document.querySelectorAll(".rv-reach"); if (!rs.length) return;
+  let cur = rs[0].dataset.reach; rs.forEach(r => { if (r.getBoundingClientRect().top < 140) cur = r.dataset.reach; });
+  document.querySelectorAll(".rv-ruler [data-rr]").forEach(b => b.classList.toggle("on", b.dataset.rr === cur));
+}
+window.addEventListener("scroll", () => { if (!RV.ro) return; cancelAnimationFrame(RV.sraf); RV.sraf = requestAnimationFrame(rvRuler); }, {passive:true});
+function rvCleanup(){ if (RV.ro){ RV.ro.disconnect(); RV.ro = null; } if (RV.io){ RV.io.disconnect(); RV.io = null; } RV.sel = null; }
+document.addEventListener("click", e => {
+  const h = e.target.closest("[data-rv]"); if (h){ rvOpen(h.dataset.rv); return; }
+  const g = e.target.closest("[data-rvgo]"); if (g){ e.preventDefault(); const id = g.dataset.rvgo; if (!id) return; rvOpen(id); const el = document.getElementById("rv-" + id); if (el) el.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
+  if (e.target.closest("[data-rvclose]") || e.target.id === "rvshade"){ rvClose(); return; }
+  const k = e.target.closest("[data-rvk]"); if (k){ RV.strand = k.dataset.rvk; rvApply(); return; }
+  const z = e.target.closest("[data-rvz]"); if (z){ RV.zoom = Math.max(1, Math.min(3, RV.zoom + +z.dataset.rvz)); rvApply(); return; }
+  const j = e.target.closest("[data-rvjump]"); if (j){ const el = document.getElementById(j.dataset.rvjump); if (el){ const top = el.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); } }
+  const sheet = $("#rvsheet");
+  if (sheet && !sheet.hidden && sheet.classList.contains("open") && e.target.closest("#rvsheet a[href^='#/']") && !e.target.closest("[data-rvgo]")){ sheet.classList.remove("open"); }
+});
+document.addEventListener("keydown", e => {
+  const sh = $("#rvsheet"); if (!sh || sh.hidden) return;
+  if (e.key === "Escape"){ rvClose(); }
+  else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && sh.contains(document.activeElement) && !e.target.closest(".rv-sh-body")){
+    const i = RV.order.indexOf(RV.sel), n = RV.order[i + (e.key === "ArrowDown" ? 1 : -1)]; if (n){ e.preventDefault(); rvOpen(n); const el = document.getElementById("rv-" + n); if (el) el.scrollIntoView({block:"center"}); }
+  }
+});
+document.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey) || !e.target.closest || !e.target.closest("#rvstage")) return;
+  e.preventDefault(); const t = Date.now(); if (t - (RV.wt||0) < 380) return; RV.wt = t; const nz = Math.max(1, Math.min(3, RV.zoom + (e.deltaY < 0 ? 1 : -1))); if (nz !== RV.zoom){ RV.zoom = nz; rvApply(); }
+}, {passive:false});
 
 /* ---------- Pañcāṅga: approximate sun and moon positions (after Meeus, low precision) ---------- */
 const PJ = {
@@ -4909,6 +5272,7 @@ function route(){
   else if (parts[0] === "temples") html = pageTemples(parts[1]);
   else if (parts[0] === "sources") html = pageSources();
   else if (parts[0] === "about") html = pageAbout();
+  else if (parts[0] === "timeline") html = pageTimeline(parts[1]);
   else if (parts[0] === "yoga") html = pageYoga();
   else if (parts[0] === "names"){ if (parts[1] !== undefined) NM.f = {q: parts.slice(1).join("/"), g:"", l:"", n:"", story:false}; html = pageNames(); }
   else if (parts[0] === "manusmriti") html = pageManu(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
@@ -4934,6 +5298,7 @@ function route(){
   if (parts[0] === "temples") templesAfter(parts[1]); else { closeTemple(); TPL.anim = null; TPL.spin = false; TPL.el = null; if (TPL.ro){ TPL.ro.disconnect(); TPL.ro = null; } }
   if (parts[0] === "gita") gitaAfter(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
   if (parts[0] === "relations") relAfter(); else closePanel();
+  if (parts[0] === "timeline") rvAfter(parts[1]); else rvCleanup();
   langAfterRoute();
 }
 
