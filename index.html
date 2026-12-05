@@ -884,6 +884,33 @@ a.td-card:hover{ border-color:var(--accent); }
 .install-btn{ font:inherit; font-size:.85rem; font-weight:600; padding:.35rem .8rem; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; min-height:36px; }
 .foot-app{ font-size:.92rem; }
 @media (max-width:900px){ .start,.td-grid{ grid-template-columns:minmax(0, 1fr); } }
+
+/* ---- batch 2: saved, continue, countdowns ---- */
+.save-btn[aria-pressed="true"]{ color:#B7861F; border-color:#B7861F; }
+.save-btn.sm{ font-size:.8rem; padding:.15rem .55rem; min-height:30px; }
+.fx header .save-btn{ margin-left:auto; }
+.sv-link{ position:relative; }
+.sv-n{ position:absolute; top:-2px; right:-4px; min-width:1.1rem; height:1.1rem; padding:0 .25rem; border-radius:999px; background:var(--accent); color:#fff; font-size:.7rem; line-height:1.1rem; text-align:center; }
+.cont{ margin-top:1rem; }
+.cont-h{ font-size:1rem; margin:0 0 .5rem; color:var(--muted); font-weight:600; }
+.cont-row{ display:flex; gap:.7rem; overflow-x:auto; padding-bottom:.3rem; scroll-snap-type:x proximity; }
+.cont-card{ flex:0 0 auto; min-width:13rem; max-width:18rem; display:flex; flex-direction:column; gap:.15rem; padding:.7rem .9rem; border-radius:14px; border:1px solid var(--rule); background:var(--surface); text-decoration:none; color:var(--ink); scroll-snap-align:start; }
+.cont-card small{ color:var(--muted); font-size:.78rem; }
+.cont-card span{ font-weight:600; line-height:1.3; }
+.cont-all{ background:color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.sv-list{ list-style:none; padding:0; margin:0 0 1rem; }
+.sv-list li{ display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.55rem 0; border-bottom:1px dashed var(--rule); }
+.sv-empty{ display:flex; gap:1rem; align-items:center; padding:1.2rem; border-radius:16px; border:1px dashed var(--rule); margin:1rem 0; }
+.sv-em{ width:4rem; height:4rem; flex:0 0 auto; }
+.cd{ margin:.5rem 0 1.5rem; }
+.cd-row{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap:.8rem; }
+.cd-card{ display:flex; flex-direction:column; align-items:flex-start; padding:.9rem 1rem; border-radius:16px; text-decoration:none; color:var(--ink); border:1px solid var(--rule); background:radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, #F29F05 18%, transparent), transparent 60%), var(--surface); transition:transform .25s; }
+.cd-card:hover{ transform:translateY(-3px); }
+.cd-n{ font-size:2.4rem; font-weight:800; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+.cd-u{ font-size:.8rem; color:var(--muted); margin-bottom:.4rem; }
+.cd-card strong{ line-height:1.25; }
+.cd-card small{ color:var(--muted); }
+.fx-next{ margin:.2rem 0 0; font-size:.88rem; color:#2E8B57; }
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -892,6 +919,7 @@ a.td-card:hover{ border-color:var(--accent); }
     <a class="brand" href="#/" aria-label="Darshan, home"><span class="brand-mark"><img src="img/emblem-96.png" srcset="img/emblem-96.png 1x, img/emblem-192.png 2x" width="46" height="46" alt=""></span><span class="brand-words"><span class="brand-en">Darshan</span><span class="brand-dev" lang="sa">दर्शन</span></span><span class="brand-sub">Hinduism explained, with prayers and videos</span></a>
     <a class="icon-btn" href="#/search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
     <button type="button" class="install-btn" data-install hidden>Install app</button>
+    <a class="icon-btn sv-link" href="#/saved" aria-label="Saved and recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span id="svn" class="sv-n" hidden></span></a>
     <button id="theme" class="icon-btn" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
   <nav class="nav" aria-label="Main">
@@ -3286,7 +3314,7 @@ function verseCard(c, x){
     <div class="blk hi" data-k="hi"><div class="deva-s" lang="hi"><p>${esc(x.h)}</p></div></div>
     <div class="blk en" data-k="en"><p>${esc(x.e)}</p></div>
     ${x.n ? `<p class="vs-note"><span class="vs-note-k">Note</span> ${esc(x.n)}</p>` : ""}
-    <footer class="vs-foot">${ext(yt("Bhagavad Gita chapter " + c + " verse " + x.v + " recitation"), "Listen", "btn ghost")}<button type="button" class="btn ghost" data-gcopy="${c}.${x.v}">Copy</button></footer>
+    <footer class="vs-foot">${ext(yt("Bhagavad Gita chapter " + c + " verse " + x.v + " recitation"), "Listen", "btn ghost")}<button type="button" class="btn ghost" data-gcopy="${c}.${x.v}">Copy</button>${saveBtn("g", c + "." + x.v, "Gītā " + c + "." + x.v, "#/gita/" + c + "/" + x.v)}</footer>
   </article>`;
 }
 function pageGita(ch, v){
@@ -4143,8 +4171,8 @@ function festLink(l){
 }
 function festItem(r){
   const [id, n, d, w, , t, reg, s, lk] = r;
-  return `<article class="fx" id="fx-${id}" data-fx="${id}"><header><h4>${esc(n)}</h4>${d ? `<span class="fx-d" lang="${/[ऀ-ॿ]/.test(d) ? "hi" : ""}">${esc(d)}</span>` : ""}<span class="fx-t fx-${t}">${esc(FTYPES[t])}</span></header>
-    <p class="fx-w"><strong>${esc(w)}</strong> · ${esc(reg)}</p><p class="fx-s">${esc(s)}</p>${lk.length ? `<p class="fx-l">${lk.map(festLink).join("")}</p>` : ""}</article>`;
+  return `<article class="fx" id="fx-${id}" data-fx="${id}"><header><h4>${esc(n)}</h4>${d ? `<span class="fx-d" lang="${/[ऀ-ॿ]/.test(d) ? "hi" : ""}">${esc(d)}</span>` : ""}<span class="fx-t fx-${t}">${esc(FTYPES[t])}</span>${saveBtn("f", id, n, "#/festivals/" + id, true)}</header>
+    <p class="fx-w"><strong>${esc(w)}</strong> · ${esc(reg)}</p>${(d2 => d2 ? `<p class="fx-next">Next: <strong>${fdFmt(d2)} ${new Date(d2).getFullYear()}</strong> · ${fdIn(d2)}</p>` : "")(festNextOf(id))}<p class="fx-s">${esc(s)}</p>${lk.length ? `<p class="fx-l">${lk.map(festLink).join("")}</p>` : ""}</article>`;
 }
 function festDir(){
   const now = festNowMonth();
@@ -4563,6 +4591,7 @@ function pageHome(){
       <p class="now-links"><a href="#/aarti/p/${p.id}">Open with transliteration and Hindi meaning</a>${ext(yt(p.q), "Listen", "listen")}</p>
     </aside>
   </section>
+  ${homeContinue()}
   ${homeStart()}
   ${homeToday()}
 
@@ -4612,7 +4641,7 @@ function pageSection(id){
     <header class="sec-head">${arch(s.em, s.col, "arch sec-arch")}<div><p class="page-dev" lang="hi">${s.dev}</p><h1>${s.name}</h1><p class="lede">${esc(s.blurb)}</p></div></header>
     <div class="tiles">${list.map(tile).join("")}</div>
     ${id === "learning" ? scholarsDir() : ""}
-    ${id === "festivals" ? festDir() : ""}
+    ${id === "festivals" ? festCountdown() + festDir() : ""}
     ${id === "scriptures" ? booksDir() : ""}
   </section>`;
 }
@@ -4669,7 +4698,7 @@ function pageTopic(slug){
         <h1>${esc(t.t)}</h1>
         <p class="lede">${esc(t.tag)}</p>
         <dl class="facts">${t.f.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-        <p class="jump"><button type="button" class="btn" data-jump="watch">Watch videos</button>${prs.length?`<button type="button" class="btn ghost" data-jump="prayers">Prayers</button>`:""}</p>
+        <p class="jump"><button type="button" class="btn" data-jump="watch">Watch videos</button>${prs.length?`<button type="button" class="btn ghost" data-jump="prayers">Prayers</button>`:""}${saveBtn("t", slug, t.t, "#/t/" + slug)}</p>
       </div>
     </header>
     ${t.s === "hindu-calendar" ? panchWidget() : ""}
@@ -4709,7 +4738,7 @@ function prayerCard(p, open){
     <div class="blk tr" data-k="tr"><h4>Transliteration</h4><div class="roman">${tr}</div></div>
     ${p.h ? `<div class="blk hi" data-k="hi"><h4 lang="hi">हिन्दी अर्थ</h4><div class="deva-s" lang="hi">${p.h.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div></div>` : ""}
     <div class="blk en" data-k="en"><h4>English meaning</h4>${p.e.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div>
-    <footer class="pr-foot"><p class="src">${esc(p.src)}</p><p class="pr-act">${ext(yt(p.q), "Listen on YouTube", "btn")}${ext(spot(p.q), "Spotify", "btn ghost")}<button type="button" class="btn ghost" data-copy="${p.id}">Copy text</button></p></footer>
+    <footer class="pr-foot"><p class="src">${esc(p.src)}</p><p class="pr-act">${ext(yt(p.q), "Listen on YouTube", "btn")}${ext(spot(p.q), "Spotify", "btn ghost")}<button type="button" class="btn ghost" data-copy="${p.id}">Copy text</button>${saveBtn("p", p.id, p.t, "#/aarti/p/" + p.id)}</p></footer>
   </article>`;
 }
 function aartiControls(q){
@@ -4878,7 +4907,7 @@ function manuVerse(c, x){
     <div class="blk tr" data-k="tr"><div class="roman">${x.ia.map(l => `<p>${esc(l)}</p>`).join("")}</div></div>
     <div class="blk en" data-k="en">${x.en ? x.en.split("\n").map(p => `<p>${esc(p)}</p>`).join("") : `<p><em>Not in Bühler’s translation.</em></p>`}</div>
     ${x.m ? `<p class="vs-note"><span class="vs-note-k">Text</span> ${esc(x.m)}</p>` : ""}
-    <footer class="vs-foot"><button type="button" class="btn ghost" data-mcopy="${c}|${MANU.ch[c-1].vs.indexOf(x)}">Copy</button></footer>
+    <footer class="vs-foot"><button type="button" class="btn ghost" data-mcopy="${c}|${MANU.ch[c-1].vs.indexOf(x)}">Copy</button>${saveBtn("m", c + "." + x.v + (x.x ? "m" : ""), "Manusmṛti " + c + "." + x.v, "#/manusmriti/" + c + "/" + x.v + (x.x ? "m" : ""))}</footer>
   </article>`;
 }
 function manuAbout(){
@@ -5094,7 +5123,7 @@ function rvOpen(id, focus = true){
   const reach = RV.data.reaches.find(r => r.id === e.r);
   const row = (k, v, cls="") => v ? `<div class="${cls}"><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
   const near = RV.order.slice(Math.max(0,i-2), i+3).filter(x => x !== id).map(x => RV.by[x]);
-  sh.innerHTML = `<div class="rv-sh-top"><button type="button" data-rvgo="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} aria-label="Earlier moment">↑</button><button type="button" data-rvgo="${next ? next.id : ""}" ${next ? "" : "disabled"} aria-label="Later moment">↓</button><span class="grow">${esc(reach.t)} · ${i+1} of ${RV.order.length}</span><button type="button" data-rvclose aria-label="Close">✕</button></div>
+  sh.innerHTML = `<div class="rv-sh-top"><button type="button" data-rvgo="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} aria-label="Earlier moment">↑</button><button type="button" data-rvgo="${next ? next.id : ""}" ${next ? "" : "disabled"} aria-label="Later moment">↓</button><span class="grow">${esc(reach.t)} · ${i+1} of ${RV.order.length}</span>${saveBtn("tl", id, e.t, "#/timeline/" + id, true)}<button type="button" data-rvclose aria-label="Close">✕</button></div>
     <div class="rv-sh-body">
       <div class="rv-sh-hero">${arch(e.em, e.c)}<div><p class="st">${esc(RV.data.strands[e.k][0])}</p><h2 id="rvsh-h" tabindex="-1">${esc(e.t)}</h2><p class="dv" lang="sa">${esc(e.d)}</p></div></div>
       <dl class="rv-when">${row("Tradition", e.w)}${row("Historians", e.h)}${row("Researchers", e.a, "alt")}${!e.w && !e.h ? row("When", e.p || reach.t) : ""}</dl>
@@ -5461,6 +5490,70 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|a
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
+/* =================== Saved items and “continue reading” (kept in this browser only) =================== */
+const SV_KEY = "darshan.saved.v1", RD_KEY = "darshan.recent.v1";
+const svGet = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } };
+const svPut = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const SV_KIND = {p:"Prayers and ślokas", g:"Gītā verses", m:"Manusmṛti verses", t:"Topics", f:"Festivals", tl:"Timeline moments"};
+function saveBtn(k, id, title, href, small){
+  const on = svGet(SV_KEY).some(x => x.k === k && x.id === id);
+  return `<button type="button" class="btn ghost save-btn${small ? " sm" : ""}" data-save="${k}" data-sid="${esc(id)}" data-st="${esc(title)}" data-sh="${esc(href)}" aria-pressed="${on}">${on ? "★ Saved" : "☆ Save"}</button>`;
+}
+function svBadge(){ const n = svGet(SV_KEY).length, b = document.getElementById("svn"); if (b){ b.textContent = n || ""; b.hidden = !n; } }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-save]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.save, id = b.dataset.sid; let L = svGet(SV_KEY);
+  const has = L.some(x => x.k === k && x.id === id);
+  L = has ? L.filter(x => !(x.k === k && x.id === id)) : [{k, id, t:b.dataset.st, h:b.dataset.sh, at:Date.now()}].concat(L);
+  svPut(SV_KEY, L.slice(0, 300));
+  document.querySelectorAll(`[data-save="${k}"][data-sid="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", String(!has)); x.textContent = has ? "☆ Save" : "★ Saved"; });
+  svBadge();
+  if (location.hash.startsWith("#/saved")) route();
+}, true);
+function rdRecord(parts){
+  const k = parts[0]; let ok = false;
+  if ((k === "gita" || k === "manusmriti") && /^\d+$/.test(parts[1] || "")) ok = true;
+  if (k === "t" && parts[1] && TBY[parts[1]]) ok = true;
+  if (k === "aarti" && parts[1] === "p") ok = true;
+  if (k === "scriptures" && parts[1] && BBY[parts[1]]) ok = true;
+  if (!ok) return;
+  const h = "#/" + parts.slice(0, k === "aarti" ? 3 : 2).join("/");
+  const h1 = document.querySelector("#main h1");
+  const kind = {gita:"Bhagavad Gītā", manusmriti:"Manusmṛti", t:"Topic", aarti:"Prayer", scriptures:"Library"}[k];
+  const title = k === "gita" || k === "manusmriti" ? `Chapter ${parts[1]}: ${h1 ? h1.textContent : ""}` : k === "aarti" ? (PBY[parts[2]] ? PBY[parts[2]].t : "Prayer") : k === "scriptures" ? BBY[parts[1]][1] : (h1 ? h1.textContent : document.title.split(" | ")[0]);
+  svPut(RD_KEY, [{h, t:title, kind, at:Date.now()}].concat(svGet(RD_KEY).filter(x => x.h !== h)).slice(0, 8));
+}
+function homeContinue(){
+  const R = svGet(RD_KEY).slice(0, 3); if (!R.length) return "";
+  return `<section class="wrap cont" aria-labelledby="ct-h"><h2 id="ct-h" class="cont-h">Continue where you left off</h2>
+    <div class="cont-row">${R.map(r => `<a class="cont-card" href="${esc(r.h)}"><small>${esc(r.kind)}</small><span>${esc(r.t)}</span></a>`).join("")}<a class="cont-card cont-all" href="#/saved"><small>Your saved items</small><span>${svGet(SV_KEY).length} saved →</span></a></div></section>`;
+}
+function pageSaved(){
+  const L = svGet(SV_KEY), R = svGet(RD_KEY);
+  const groups = Object.keys(SV_KIND).map(k => [k, L.filter(x => x.k === k)]).filter(([, xs]) => xs.length);
+  return `<section class="wrap page">
+    <p class="crumb"><a href="#/">Home</a></p>
+    <h1>Saved and recent</h1>
+    <p class="lede">Tap ☆ Save on any prayer, verse, topic, festival or timeline moment to keep it here. Everything is stored only in this browser on this device. There is no account, and nothing is sent anywhere.</p>
+    ${R.length ? `<h2 class="band-h">Recently read</h2><div class="cont-row">${R.map(r => `<a class="cont-card" href="${esc(r.h)}"><small>${esc(r.kind)}</small><span>${esc(r.t)}</span></a>`).join("")}</div>` : ""}
+    ${groups.length ? groups.map(([k, xs]) => `<h2 class="band-h">${SV_KIND[k]} (${xs.length})</h2><ul class="sv-list">${xs.map(x => `<li><a href="${esc(x.h)}">${esc(x.t)}</a>${saveBtn(x.k, x.id, x.t, x.h, true)}</li>`).join("")}</ul>`).join("")
+      : `<div class="sv-empty">${emblem("lotus", "sv-em")}<p>Nothing saved yet. Look for <strong>☆ Save</strong> on prayers in the <a href="#/aarti">Aarti Saṅgraha</a>, on verses in the <a href="#/gita">Gītā</a>, on topic pages, on <a href="#/festivals">festivals</a> and on the <a href="#/timeline">River of Time</a>.</p></div>`}
+    ${L.length || R.length ? `<p class="fine"><button type="button" class="btn ghost" data-svclear>Clear everything on this device</button></p>` : ""}
+  </section>`;
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-svclear]")){ svPut(SV_KEY, []); svPut(RD_KEY, []); svBadge(); route(); } });
+
+/* =================== Festival countdowns =================== */
+let FEST_NEXT = null;
+const festNextOf = id => { if (!FEST_NEXT) FEST_NEXT = new Map(festUpcoming().map(x => [x.r[0], x.d])); return FEST_NEXT.get(id); };
+function festCountdown(){
+  const F = fdBuild(), up = festUpcoming().filter(x => x.d >= F.today && ["great","vrata","harvest"].includes(x.r[5])).slice(0, 6);
+  return `<section class="cd" aria-labelledby="cd-h"><h2 id="cd-h" class="band-h">Coming up</h2>
+    <div class="cd-row">${up.map(x => { const n = Math.round((x.d - F.today) / 86400000); return `<a class="cd-card" href="#/festivals/${x.r[0]}"><span class="cd-n">${n === 0 ? "Today" : n}</span><span class="cd-u">${n === 0 ? "" : n === 1 ? "day" : "days"}</span><strong>${esc(x.r[1])}</strong><small>${fdFmt(x.d)}</small></a>`; }).join("")}</div>
+    <p class="fine">Dates are worked out for your time zone from the tithi at sunrise (or in the evening, for festivals kept at night). They can differ by a day from India or from your local temple.</p></section>`;
+}
+
 /* ---------- router ---------- */
 function route(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -5481,6 +5574,7 @@ function route(){
   else if (parts[0] === "gita") html = pageGita(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
   else if (parts[0] === "relations") html = pageRelations(parts[1], parts[2]);
   else if (parts[0] === "search") html = pageSearch(parts.slice(1).join("/"));
+  else if (parts[0] === "saved") html = pageSaved();
   else html = notFound();
   const main = $("#main");
   main.innerHTML = html;
@@ -5501,6 +5595,7 @@ function route(){
   if (parts[0] === "gita") gitaAfter(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
   if (parts[0] === "relations") relAfter(); else closePanel();
   if (parts[0] === "timeline") rvAfter(parts[1]); else rvCleanup();
+  rdRecord(parts); svBadge();
   langAfterRoute();
 }
 
