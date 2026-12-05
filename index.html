@@ -943,6 +943,41 @@ a.td-card:hover{ border-color:var(--accent); }
 .qz-score{ font-weight:700; margin-left:.6rem; }
 .pt-next{ margin:1.5rem 0; font-size:1.05rem; }
 @media (max-width:600px){ .pt-steps li{ grid-template-columns:2.2rem minmax(0, 1fr); } .pt-steps li .btn{ grid-column:2; justify-self:start; } }
+
+/* ---- nakṣatra sky ---- */
+.sk-wrap{ display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:1.6rem; align-items:start; margin-top:1rem; }
+.sk-map{ position:sticky; top:1rem; }
+.sk-svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 20px 40px rgba(10,10,40,.35)); }
+.sk-w{ fill:transparent; stroke:rgba(255,255,255,.08); stroke-width:1; cursor:pointer; transition:fill .25s; }
+.sk-w:hover{ fill:rgba(255,215,130,.07); }
+.sk-w.on{ fill:rgba(255,200,90,.16); stroke:rgba(255,210,122,.5); }
+.sk-l{ fill:#C9C3E6; font-size:10.5px; pointer-events:none; font-family:inherit; }
+.sk-l.on{ fill:#FFD27A; font-weight:700; font-size:12px; }
+.sk-r{ fill:rgba(201,195,230,.55); font-size:9px; pointer-events:none; }
+.sk-rl{ stroke:rgba(201,195,230,.25); }
+.sk-ecl{ fill:none; stroke:rgba(255,210,122,.28); stroke-dasharray:2 5; }
+.sk-s{ fill:#FFFDF2; pointer-events:none; filter:drop-shadow(0 0 3px rgba(255,255,255,.9)); }
+.sk-s.on{ fill:#FFD27A; filter:drop-shadow(0 0 6px #FFB938); }
+.sk-faint{ fill:rgba(255,255,255,.6); pointer-events:none; }
+.sk-ln{ fill:none; stroke:rgba(180,200,255,.28); stroke-width:1; pointer-events:none; }
+.sk-ln.on{ stroke:rgba(255,210,122,.75); stroke-width:1.4; }
+.sk-sun circle{ fill:#F5A623; filter:drop-shadow(0 0 8px #F5A623); } .sk-sun text{ fill:#FFD27A; font-size:11px; }
+.sk-moon circle{ fill:#F2EEDC; filter:drop-shadow(0 0 8px #fff); } .sk-moon text{ fill:#fff; font-size:11px; }
+.sk-sun,.sk-moon{ pointer-events:none; }
+.sk-c{ fill:#FFD27A; font-family:var(--deva); font-size:24px; } .sk-c2{ fill:#C9C3E6; font-size:11px; }
+.sk-p{ padding:1.2rem 1.3rem; border-radius:18px; border:1px solid var(--rule); background:var(--surface); }
+.sk-p h2{ margin:.1rem 0 .2rem; } .sk-p h2 span{ font-family:var(--deva); color:var(--accent); font-weight:400; }
+.sk-num{ margin:0; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.sk-m{ margin:0 0 .6rem; font-style:italic; color:var(--muted); }
+.sk-dl{ margin:0; } .sk-dl div{ display:grid; grid-template-columns:7.5rem minmax(0, 1fr); gap:.6rem; padding:.4rem 0; border-top:1px dashed var(--rule); }
+.sk-dl dt{ font-size:.82rem; color:var(--muted); } .sk-dl dd{ margin:0; }
+.sk-story{ margin:.8rem 0 0; padding:.6rem .8rem; border-radius:12px; background:color-mix(in srgb, #3E4FA0 8%, transparent); }
+.sk-p h3{ margin:1rem 0 .4rem; font-size:1rem; }
+.sk-syl{ display:flex; gap:.5rem; flex-wrap:wrap; margin:0; } .sk-syl span{ font-family:var(--deva); font-size:1.5rem; min-width:3rem; text-align:center; padding:.2rem .6rem; border-radius:12px; background:color-mix(in srgb, #C2185B 10%, transparent); color:#C2185B; }
+.sk-act{ display:flex; flex-wrap:wrap; gap:.5rem; }
+.sk-nav{ display:flex; justify-content:space-between; gap:.5rem; margin-top:1rem; }
+.sk-chips{ margin-top:1.4rem; }
+@media (max-width:900px){ .sk-wrap{ grid-template-columns:minmax(0, 1fr); } .sk-map{ position:static; max-width:560px; margin:0 auto; } }
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -1393,7 +1428,7 @@ sec:[
 ["Step 2: the bright and dark fortnights","Each lunar month has two halves (pakṣa):\n- Śukla pakṣa, the bright half: the Moon waxes, from the day after new moon to full moon. Its tithis are numbered 1 to 15, and the 15th is Pūrṇimā (full moon).\n- Kṛṣṇa pakṣa, the dark half (also called bahula or vadya): the Moon wanes. Its tithis are 1 to 14, and the last is Amāvasyā (new moon).\nCalendars often write this as “Śu. 11” or “Kṛ. 8” (in Hindi शु. and कृ., in Marathi and Gujarati “su.” and “va.”).\nTithis people watch for:\n- Caturthī (4th), for [[ganesh-chaturthi|Gaṇeśa]].\n- Ekādaśī (11th), the Viṣṇu fast, 24 times a year.\n- Trayodaśī (13th), the evening pradoṣa worship of Śiva.\n- Kṛṣṇa Caturdaśī (dark 14th), the monthly [[fe:masik-shivaratri|Śivarātri]].\n- Pūrṇimā, the full moon.\n- Amāvasyā, the new moon, for remembering the ancestors."],
 ["Step 3: the twelve months, and why North and South disagree","The months are named after the nakṣatra near which the Moon is full in that month: Citrā gives Caitra, Viśākhā gives Vaiśākha, and so on.\n- Caitra (March–April)\n- Vaiśākha (April–May)\n- Jyeṣṭha (May–June)\n- Āṣāḍha (June–July)\n- Śrāvaṇa (July–August)\n- Bhādrapada (August–September)\n- Āśvina (September–October)\n- Kārttika (October–November)\n- Mārgaśīrṣa (November–December)\n- Pauṣa (December–January)\n- Māgha (January–February)\n- Phālguna (February–March)\nThere are two ways to count a month:\n- Amānta, from new moon to new moon: Gujarat, Maharashtra, Goa, Karnataka, Andhra Pradesh and Telangana.\n- Pūrṇimānta, from full moon to full moon: most of North India.\nThe bright fortnight has the same month name in both systems; only the dark fortnight is named one month later in the North. So the night of Kṛṣṇa’s birth is “Bhādrapada Kṛṣṇa Aṣṭamī” in Mathurā and “Śrāvaṇa Kṛṣṇa Aṣṭamī” in Pune. It is the same night, and the festival falls on the same date. The live pañcāṅga below shows both names."],
 ["Step 4: the extra month (adhika māsa)","Twelve lunar months come to about 354 days, eleven days short of the solar year. To catch up, an extra month is inserted roughly every 32½ months. The rule: a lunar month in which the Sun does not move into a new rāśi (no saṅkrānti) is repeated, and the first of the pair is the adhika (extra) month. It is also called Puruṣottama māsa or mala māsa.\nIn 2026 there was an Adhika Jyeṣṭha, from mid-May to mid-June, so two Jyeṣṭhas in a row. Weddings and new beginnings are usually avoided in an adhika month, while prayer, charity and reading scripture are encouraged. Very rarely a month is dropped instead (kṣaya māsa)."],
-["Step 5: nakṣatra, yoga and karaṇa","- Nakṣatra: the sky along the Moon’s path is divided into 27 “lunar mansions” of 13°20′ each, from Aśvinī to Revatī. The Moon spends about a day in each. Your birth nakṣatra is the one the Moon was in when you were born; each has syllables used to choose a baby’s name (see [[names|Baby names]]).\n- Yoga: add the positions of the Sun and the Moon and divide the circle into 27 parts, named Viṣkambha, Prīti, Āyuṣmān and so on to Vaidhṛti. A few, such as Vyatīpāta and Vaidhṛti, are traditionally avoided for new beginnings.\n- Karaṇa: half a tithi, so 60 in a month. Seven “movable” karaṇas repeat eight times and four “fixed” ones come once. One movable karaṇa, Viṣṭi (also called Bhadrā), is considered unlucky. That is why the rākhī at [[raksha-bandhan|Rakṣā Bandhan]] is tied only after Bhadrā ends."],
+["Step 5: nakṣatra, yoga and karaṇa","- Nakṣatra: the sky along the Moon’s path is divided into 27 “lunar mansions” of 13°20′ each, from Aśvinī to Revatī. The Moon spends about a day in each. Your birth nakṣatra is the one the Moon was in when you were born; each has syllables used to choose a baby’s name (see [[names|Baby names]]). Explore all 27 on the [[sky|star map of the nakṣatras]].\n- Yoga: add the positions of the Sun and the Moon and divide the circle into 27 parts, named Viṣkambha, Prīti, Āyuṣmān and so on to Vaidhṛti. A few, such as Vyatīpāta and Vaidhṛti, are traditionally avoided for new beginnings.\n- Karaṇa: half a tithi, so 60 in a month. Seven “movable” karaṇas repeat eight times and four “fixed” ones come once. One movable karaṇa, Viṣṭi (also called Bhadrā), is considered unlucky. That is why the rākhī at [[raksha-bandhan|Rakṣā Bandhan]] is tied only after Bhadrā ends."],
 ["Step 6: vāra, the weekday","The seven days are named after the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn: Ravivāra (Sunday), Somavāra, Maṅgalavāra, Budhavāra, Guruvāra, Śukravāra and Śanivāra. This is the same order as the English week. A Hindu day runs from sunrise to sunrise, so the hours before dawn still belong to the previous vāra. Many people link days with deities: Monday with Śiva, Tuesday and Saturday with Hanumān, Thursday with Viṣṇu and Bṛhaspati, Friday with the Goddess."],
 ["The solar side: rāśis and saṅkrāntis","The Sun moves through the 12 rāśis (zodiac signs) in a year. Its entry into each one is a saṅkrānti. [[makar-sankranti|Makar Saṅkrānti]], when it enters Makara around 14 January, is the best known, and Uttarāyaṇa, the Sun’s “northward” half-year, is traditionally counted from it.\nTamil Nadu, Kerala, Odisha, Bengal, Assam and Punjab keep solar calendars, so their new years fall around 14 April, when the Sun enters Meṣa: [[fe:puthandu|Puthandu]], [[fe:vishu|Vishu]], [[fe:pohela-boishakh|Pohela Boishakh]] and [[fe:baisakhi|Baisakhi]].\nIndian calendars measure the zodiac against the fixed stars (nirayana), so their signs are now about 24° behind the Western ones; this gap is the ayanāṃśa. The year is also divided into six seasons (ṛtus), each of two months: Vasanta (spring), Grīṣma (summer), Varṣā (rains), Śarad (autumn), Hemanta (early winter) and Śiśira (late winter)."],
 ["Years and eras (saṃvat)","- Vikram Saṃvat, counted from 57 BCE: April 2026 to March 2027 is VS 2083. It starts on Caitra Śukla Pratipadā, celebrated as [[fe:gudi-padwa|Gudi Padwa]] and [[fe:ugadi|Ugadi]]. In Gujarat the year starts instead on the day after Dīpāvalī ([[fe:bestu-varas|Bestu Varas]]).\n- Śaka Saṃvat, counted from 78 CE: 2026–27 is Śaka 1948. It is the basis of India’s official national calendar, in use since 1957.\n- Kali Yuga era, counted from 3102 BCE: 2026–27 is year 5127. See [[time-cosmos|Time and the cosmos]].\nMany calendars also name each year from a cycle of 60 (saṃvatsara), which repeats like the years of the Chinese calendar."],
@@ -4407,7 +4442,7 @@ function pageNames(){
       <p class="lede">${D.length.toLocaleString("en")} names for boys and girls, each in Devanagari with its meaning, and a note on the god, sage, hero or text it comes from where there is one. Most are Sanskrit; some are Tamil, Bengali, Marathi or other Indian languages.</p></div></header>
     <div class="nm-intro src-box">
       <p><strong>Nāmakaraṇa</strong>, the naming ceremony, is one of the sixteen saṃskāras and is traditionally held on the eleventh or twelfth day after birth. Many families choose a name that begins with a syllable linked to the baby’s birth star (nakṣatra), a name of a family deity, or a quality they hope the child will have. See also <a href="#/aarti/c/baby">prayers for a newborn</a> and <a href="#/t/samskaras">the saṃskāras</a>.</p>
-    </div>
+     <p>Want to know a birth star’s stars, deity and symbol? <a href="#/sky">Explore the 27 nakṣatras on the star map</a>.</p></div>
     <div class="nm-tools">
       <label class="tm-f nm-q"><span>Search names or meanings</span><input id="nmq" type="search" placeholder="Try: light, river, Kṛṣṇa, lotus, wisdom…" value="${esc(f.q)}" autocomplete="off"></label>
       <div class="tm-f"><span>For</span><div class="seg" role="group" aria-label="Boys or girls"><button type="button" data-nmg="" class="${!f.g ? "on" : ""}">All</button><button type="button" data-nmg="m" class="${f.g === "m" ? "on" : ""}">Boys</button><button type="button" data-nmg="f" class="${f.g === "f" ? "on" : ""}">Girls</button></div></div>
@@ -4452,7 +4487,7 @@ const SECTIONS = [
   {id:"practices",name:"Practices",dev:"आचार",em:"thali",col:"#D39B1F",blurb:"How Hindus worship and live their faith: pūjā and āratī, fire rituals, rites of passage, pilgrimage, temples and fasting."},
   {id:"learning",name:"Scholars and science",dev:"विद्या",em:"astro",col:"#0E6E7E",blurb:"The great universities of ancient India and the scholars, mathematicians, doctors and scientists who taught there."}
 ];
-const PAGES = ["relations","aarti","watch","gita","temples","names","yoga","sources","about","manusmriti","timeline"];
+const PAGES = ["relations","aarti","watch","gita","temples","names","yoga","sources","about","manusmriti","timeline","sky","paths"];
 const ACATS = [
   ["morning","Morning","प्रातः स्मरण","sun"],["study","Before study","विद्या","book"],["meal","Before meals","भोजन मन्त्र","leaf"],
   ["evening","Evening lamp","संध्या दीप","diya"],["aarti","Aartis","आरती","thali"],["sleep","Before sleep","शयन","moon"],
@@ -4633,6 +4668,7 @@ function pageHome(){
     <div class="sec-tiles">
       ${SECTIONS.map(s => `<a class="sec-tile" href="#/${s.id}">${arch(s.em, s.col)}<span class="tile-dev" lang="hi">${s.dev}</span><span class="tile-name">${s.name}</span><span class="tile-tag">${esc(s.blurb)}</span></a>`).join("")}
       <a class="sec-tile" href="#/paths">${arch("book","#C2571A")}<span class="tile-dev" lang="hi">सीखें</span><span class="tile-name">Learning paths</span><span class="tile-tag">Short guided lessons, such as Hinduism in 10 steps or the Gītā in 18 days, each ending with a quiz.</span></a>
+      <a class="sec-tile" href="#/sky">${arch("moon","#1B2050")}<span class="tile-dev" lang="sa">नक्षत्र</span><span class="tile-name">The 27 nakṣatras</span><span class="tile-tag">A star map of the Moon’s path: tap a lunar mansion for its stars, deity, symbol and name syllables.</span></a>
       <a class="sec-tile" href="#/timeline">${arch("cycle","#1F4E8C")}<span class="tile-dev" lang="sa">कालनदी</span><span class="tile-name">River of Time</span><span class="tile-tag">Float from the dawn of creation through the four yugas to today, one glowing moment at a time.</span></a>
       <a class="sec-tile" href="#/t/hindu-calendar">${arch("moon","#3E4FA0")}<span class="tile-dev" lang="sa">पञ्चाङ्ग</span><span class="tile-name">The Hindu calendar</span><span class="tile-tag">Learn to read a pañcāṅga from the basics, with today’s tithi and nakṣatra worked out live.</span></a>
       <a class="sec-tile" href="#/relations">${arch("family","#7A1230")}<span class="tile-dev" lang="hi">वंशावली</span><span class="tile-name">Relations</span><span class="tile-tag">Family trees of gods, sages and kings, including their lesser-known relatives. Double-click anyone to see their story and ancestry.</span></a>
@@ -5337,7 +5373,7 @@ function panchWidget(){
       <div class="pj-cards">
         ${card("1", "Tithi", `${pk[0]} ${p.tname[0]} <small>(${pk[2]}, day ${tnum})</small>`, `${pk[1]} ${p.tname[1]}`, `Ends ${pFmt(p.tEnd)}. The Moon is ${Math.round(p.el)}° ahead of the Sun.`)}
         ${card("2", "Vāra", `${v[0]} <small>(${v[2]})</small>`, v[1], `The day of ${v[3]}. A vāra runs from sunrise to sunrise, so the hours before dawn belong to the day before.`)}
-        ${card("3", "Nakṣatra", P_NAK[p.nk], P_NAK_D[p.nk], `The Moon is in the ${pOrd(p.nk + 1)} of the 27 lunar mansions.`)}
+        ${card("3", "Nakṣatra", P_NAK[p.nk], P_NAK_D[p.nk], `The Moon is in the ${pOrd(p.nk + 1)} of the 27 lunar mansions. <a href="#/sky/${p.nk}">See it on the star map</a>.`)}
         ${card("4", "Yoga", P_YOGA[p.yg], "", `The ${pOrd(p.yg + 1)} of the 27 yogas, from the Sun and Moon positions added together.`)}
         ${card("5", "Karaṇa", p.kar, "", p.kar.startsWith("Viṣṭi") ? "Bhadrā: traditionally avoided for new beginnings." : "Half of the current tithi.")}
       </div>
@@ -5753,6 +5789,161 @@ document.addEventListener("click", e => {
   ss.speak(u);
 });
 
+/* =================== The night sky of the 27 nakṣatras =================== */
+/* stars: [name, ecliptic longitude J2000 (tropical, degrees), ecliptic latitude, magnitude]; approximate */
+const NAK_SKY = [
+ {m:"“Horse-woman”: the twin horsemen’s star", sym:"A horse’s head", dv:"The Aśvins, physicians of the gods", lord:"Ketu",
+  st:[["Sheratan (β Arietis)",33.96,8.5,2.6],["Mesarthim (γ Arietis)",33.2,7.2,3.9],["Hamal (α Arietis)",37.7,10.0,2.0]]},
+ {m:"“The bearer”", sym:"The womb (yoni)", dv:"Yama, lord of death and dharma", lord:"Venus",
+  st:[["35 Arietis",45.9,11.8,4.6],["39 Arietis",47.4,11.3,4.5],["41 Arietis (Bharani)",48.4,10.5,3.6]]},
+ {m:"“The cutters”: the Pleiades", sym:"A razor or a flame", dv:"Agni, the fire god", lord:"Sun",
+  st:[["Alcyone (η Tauri)",60.0,4.05,2.9],["Electra",59.4,4.2,3.7],["Atlas",60.4,3.9,3.6],["Maia",59.7,4.4,3.9],["Merope",59.6,3.9,4.2],["Taygeta",59.4,4.5,4.3]]},
+ {m:"“The red one”", sym:"A cart or chariot", dv:"Prajāpati (Brahmā), the creator", lord:"Moon",
+  st:[["Aldebaran (α Tauri)",69.8,-5.5,0.9],["γ Tauri",65.8,-5.7,3.6],["δ Tauri",66.6,-4.0,3.8],["ε Tauri",68.4,-2.6,3.5],["θ Tauri",67.7,-5.8,3.4]]},
+ {m:"“The deer’s head”", sym:"A deer’s head", dv:"Soma, the Moon", lord:"Mars",
+  st:[["Meissa (λ Orionis)",83.7,-13.4,3.4],["φ¹ Orionis",83.6,-14.3,4.4],["φ² Orionis",84.3,-13.1,4.1]]},
+ {m:"“The moist one”", sym:"A teardrop or a gem", dv:"Rudra, the storm form of Śiva", lord:"Rāhu",
+  st:[["Betelgeuse (α Orionis)",88.8,-16.0,0.5]]},
+ {m:"“Good again”: the return of light", sym:"A quiver of arrows", dv:"Aditi, mother of the gods", lord:"Jupiter",
+  st:[["Castor (α Geminorum)",110.2,10.1,1.6],["Pollux (β Geminorum)",113.2,6.7,1.1]]},
+ {m:"“The nourisher”", sym:"A cow’s udder, or a flower", dv:"Bṛhaspati, teacher of the gods", lord:"Saturn",
+  st:[["Asellus Borealis (γ Cancri)",127.5,3.2,4.7],["Asellus Australis (δ Cancri)",128.7,0.1,3.9],["θ Cancri",125.8,-0.8,5.3]]},
+ {m:"“The embracer”", sym:"A coiled serpent", dv:"The Nāgas, serpent beings", lord:"Mercury",
+  st:[["δ Hydrae",130.1,-12.4,4.2],["σ Hydrae",130.9,-12.9,4.4],["η Hydrae",131.5,-14.4,4.3],["ε Hydrae",132.2,-11.1,3.4],["ζ Hydrae",134.6,-11.3,3.1]]},
+ {m:"“The mighty”", sym:"A royal throne", dv:"The Pitṛs, the ancestors", lord:"Ketu",
+  st:[["Regulus (α Leonis)",149.8,0.5,1.4],["η Leonis",147.9,4.9,3.5],["Algieba (γ Leonis)",149.6,8.8,2.0],["Adhafera (ζ Leonis)",147.6,11.9,3.4],["Rasalas (μ Leonis)",140.8,12.4,3.9],["Algenubi (ε Leonis)",140.6,9.7,3.0]]},
+ {m:"“The former red one”", sym:"The front legs of a bed", dv:"Bhaga, god of good fortune", lord:"Venus",
+  st:[["Zosma (δ Leonis)",161.3,14.3,2.6],["Chertan (θ Leonis)",163.4,9.7,3.3]]},
+ {m:"“The latter red one”", sym:"The back legs of a bed", dv:"Aryaman, god of friendship and contracts", lord:"Sun",
+  st:[["Denebola (β Leonis)",171.6,12.3,2.1],["93 Leonis",172.9,15.0,4.5]]},
+ {m:"“The hand”", sym:"An open hand", dv:"Savitṛ, the sun as inspirer", lord:"Moon",
+  st:[["Gienah (γ Corvi)",190.7,-14.5,2.6],["Algorab (δ Corvi)",193.4,-12.2,2.9],["Minkar (ε Corvi)",191.4,-19.7,3.0],["Kraz (β Corvi)",197.4,-18.0,2.6],["Alchiba (α Corvi)",192.0,-21.7,4.0]]},
+ {m:"“The brilliant”", sym:"A bright jewel", dv:"Tvaṣṭṛ (Viśvakarman), the divine craftsman", lord:"Mars",
+  st:[["Spica (α Virginis)",203.8,-2.05,1.0]]},
+ {m:"“The independent one”", sym:"A young shoot swaying in the wind", dv:"Vāyu, the wind", lord:"Rāhu",
+  st:[["Arcturus (α Boötis)",204.2,30.7,-0.05]]},
+ {m:"“The forked branch”", sym:"A triumphal arch", dv:"Indra and Agni", lord:"Jupiter",
+  st:[["Zubenelgenubi (α Librae)",225.1,0.3,2.8],["Zubeneschamali (β Librae)",229.4,8.5,2.6],["γ Librae",235.2,4.4,3.9],["ι Librae",233.0,-1.8,4.5]]},
+ {m:"“Following Rādhā (Viśākhā)”", sym:"A lotus", dv:"Mitra, god of friendship", lord:"Saturn",
+  st:[["Acrab (β Scorpii)",243.2,1.0,2.6],["Dschubba (δ Scorpii)",242.6,-2.0,2.3],["π Scorpii",242.9,-5.5,2.9]]},
+ {m:"“The eldest”", sym:"An earring or umbrella", dv:"Indra, king of the gods", lord:"Mercury",
+  st:[["Antares (α Scorpii)",249.8,-4.6,1.0],["σ Scorpii",247.8,-4.0,2.9],["τ Scorpii",251.7,-6.1,2.8]]},
+ {m:"“The root”", sym:"A bunch of roots", dv:"Nirṛti, goddess of dissolution", lord:"Ketu",
+  st:[["ε Scorpii",255.2,-15.0,2.3],["μ Scorpii",256.6,-15.4,3.0],["ζ Scorpii",257.4,-19.0,3.6],["η Scorpii",261.4,-16.6,3.3],["θ Scorpii",264.4,-19.6,1.9],["ι Scorpii",264.0,-21.6,3.0],["κ Scorpii",266.0,-18.5,2.4],["Shaula (λ Scorpii)",264.6,-13.8,1.6],["Lesath (υ Scorpii)",264.0,-13.0,2.7]]},
+ {m:"“The former unconquered”", sym:"A fan or winnowing basket", dv:"Āpas, the waters", lord:"Venus",
+  st:[["Kaus Media (δ Sagittarii)",274.6,-6.4,2.7],["Kaus Australis (ε Sagittarii)",275.1,-11.0,1.8]]},
+ {m:"“The latter unconquered”", sym:"An elephant’s tusk", dv:"The Viśvedevas, the all-gods", lord:"Sun",
+  st:[["Nunki (σ Sagittarii)",282.4,-3.4,2.1],["Ascella (ζ Sagittarii)",283.6,-7.2,2.6]]},
+ {m:"“Hearing”", sym:"An ear, or three footprints", dv:"Viṣṇu", lord:"Moon",
+  st:[["Altair (α Aquilae)",301.8,29.3,0.8],["Alshain (β Aquilae)",301.5,26.7,3.7],["Tarazed (γ Aquilae)",301.0,31.3,2.7]]},
+ {m:"“Most wealthy”", sym:"A drum", dv:"The eight Vasus", lord:"Mars",
+  st:[["Sualocin (α Delphini)",317.4,33.0,3.8],["Rotanev (β Delphini)",316.3,31.9,3.6],["γ Delphini",319.9,32.9,4.3],["δ Delphini",318.4,31.6,4.4]]},
+ {m:"“A hundred physicians”", sym:"An empty circle", dv:"Varuṇa, lord of the waters", lord:"Rāhu",
+  st:[["λ Aquarii",341.6,-0.4,3.7]], many:[333,344,-8,8]},
+ {m:"“The former lucky feet”", sym:"The front of a funeral cot, or a sword", dv:"Aja Ekapāda, the one-footed goat", lord:"Jupiter",
+  st:[["Markab (α Pegasi)",353.5,19.4,2.5],["Scheat (β Pegasi)",359.4,31.1,2.4]]},
+ {m:"“The latter lucky feet”", sym:"The back of a funeral cot", dv:"Ahirbudhnya, the serpent of the deep", lord:"Saturn",
+  st:[["Algenib (γ Pegasi)",9.1,12.6,2.8],["Alpheratz (α Andromedae)",14.3,25.7,2.1]]},
+ {m:"“The wealthy”", sym:"A fish, or a drum", dv:"Pūṣan, guardian of travellers and herds", lord:"Mercury",
+  st:[["ζ Piscium",19.9,-0.2,5.2]], many:[11,23,-6,6]},
+];
+const NAK_FEST = {2:["karthigai-deepam"], 3:["janmashtami"], 5:["arudra-darshan","ramanuja-jayanti"], 6:["ram-navami"], 7:["thaipusam"], 10:["thrissur-pooram","aadi-pooram","attukal-pongala"], 11:["panguni-uttiram"], 21:["onam"]};
+const NAK_STORY = {3:"Kṛṣṇa was born with the Moon in Rohiṇī, the Moon’s favourite wife in the story of Dakṣa’s 27 daughters.", 6:"Rāma was born with the Moon in Punarvasu.", 2:"The six Kṛttikās nursed the infant Kārttikeya, who is named after them.", 0:"In the Purāṇas the 27 nakṣatras are the daughters of Dakṣa, married to the Moon, who visits one each night.", 13:"Spica, the star of Citrā, sits almost exactly opposite the start of Aśvinī; the Lahiri ayanāṃśa used in Indian calendars is set so that it lies at 180°.", 21:"Onam falls when the Moon is in Śravaṇa (Tiruvoṇam) in the month of Chingam."};
+const SKY_AY = 23.853;
+let SKY_SEL = null;
+function skyNextEntry(i){
+  const tgt = i * 360 / 27; let t = Date.now();
+  const mS = t2 => PJ.norm(PJ.moon(PJ.jd(t2)) - PJ.ayan(PJ.jd(t2)));
+  const cur = Math.floor(mS(t) / (360 / 27));
+  if (cur === i) return {now:true};
+  let d = PJ.norm(tgt - mS(t)); t += d / 13.18 * 86400000;
+  for (let k = 0; k < 8; k++){ const e = ((tgt - mS(t)) % 360 + 540) % 360 - 180; t += e / 13.18 * 86400000; if (Math.abs(e) < 0.01) break; }
+  return {t};
+}
+function skySvg(sel){
+  const C = 300, R = 196, K = 2.9;
+  const pt = (lonSid, lat, r0) => { const a = (lonSid - 90) * Math.PI / 180, r = (r0 || R) - lat * K; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+  const span = 360 / 27; let g = "";
+  /* wedges (tap targets) and labels */
+  for (let i = 0; i < 27; i++){
+    const a0 = i * span, a1 = a0 + span, [x0, y0] = pt(a0, 0, 296), [x1, y1] = pt(a1, 0, 296), [x2, y2] = pt(a1, 0, 92), [x3, y3] = pt(a0, 0, 92);
+    g += `<path class="sk-w${sel === i ? " on" : ""}" data-nk="${i}" d="M${x0.toFixed(1)} ${y0.toFixed(1)}A296 296 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A92 92 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z"><title>${esc(NAKSHATRA_SYL[i][0])}</title></path>`;
+    const [lx, ly] = pt(a0 + span / 2, 0, 272), rot = a0 + span / 2;
+    g += `<text class="sk-l${sel === i ? " on" : ""}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" transform="rotate(${(rot > 90 && rot < 270 ? rot + 180 : rot).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" text-anchor="middle" dominant-baseline="middle">${esc(NAKSHATRA_SYL[i][0].replace("Pūrva ", "P. ").replace("Uttara ", "U. ").replace("Bhādrapadā", "Bhādra").replace("Āṣāḍhā", "Āṣāḍhā"))}</text>`;
+  }
+  /* rāśi ring */
+  for (let j = 0; j < 12; j++){ const [x, y] = pt(j * 30 + 15, 0, 112); g += `<text class="sk-r" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${esc(P_RASI[j])}</text>`; const [ax, ay] = pt(j * 30, 0, 98), [bx, by] = pt(j * 30, 0, 126); g += `<path class="sk-rl" d="M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}"/>`; }
+  /* stars, with lines joining each asterism */
+  NAK_SKY.forEach((n, i) => {
+    const P = n.st.map(s => pt(s[1] - SKY_AY, s[2]));
+    if (n.many){ let seed = i * 97; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280; for (let k = 0; k < 26; k++){ const [x, y] = pt(n.many[0] + rnd() * (n.many[1] - n.many[0]) - SKY_AY, n.many[2] + rnd() * (n.many[3] - n.many[2])); g += `<circle class="sk-faint" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.6 + rnd() * 0.7).toFixed(2)}"/>`; } }
+    if (P.length > 1) g += `<path class="sk-ln${sel === i ? " on" : ""}" d="${P.map(([x, y], k) => (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join("")}"/>`;
+    n.st.forEach((s, k) => { const [x, y] = P[k], r = Math.max(1.1, 4.4 - s[3] * 0.75); g += `<circle class="sk-s${k === 0 && sel === i ? " on" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"><title>${esc(s[0])}</title></circle>`; });
+  });
+  /* Sun and Moon now */
+  const p = panchanga(Date.now()), [mx, my] = pt(p.mS, 0), [sx, sy] = pt(p.sS, 0);
+  g += `<g class="sk-sun"><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="11"/><text x="${sx.toFixed(1)}" y="${(sy + 24).toFixed(1)}" text-anchor="middle">Sun</text></g>`;
+  g += `<g class="sk-moon"><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9"/><text x="${mx.toFixed(1)}" y="${(my - 15).toFixed(1)}" text-anchor="middle">Moon now</text></g>`;
+  return `<svg class="sk-svg" viewBox="0 0 600 600" role="img" aria-label="Star map of the 27 nakṣatras around the ecliptic, with the Sun and Moon at their current positions">
+    <defs><radialGradient id="skbg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1B2050"/><stop offset=".7" stop-color="#0B0E26"/><stop offset="1" stop-color="#05061A"/></radialGradient></defs>
+    <circle cx="${C}" cy="${C}" r="298" fill="url(#skbg)"/>
+    <circle class="sk-ecl" cx="${C}" cy="${C}" r="${R}"/>${g}
+    <text class="sk-c" x="${C}" y="${C - 8}" text-anchor="middle">नक्षत्र</text><text class="sk-c2" x="${C}" y="${C + 16}" text-anchor="middle">27 lunar mansions</text>
+  </svg>`;
+}
+function skyPanel(i){
+  if (i == null){
+    const p = panchanga(Date.now());
+    return `<div class="sk-p"><h2>Tap a nakṣatra</h2><p>The Moon circles the sky in about 27⅓ days. Ancient Indian astronomers split its path into 27 parts of 13°20′, each named after a star or group of stars. These are the nakṣatras, the “lunar mansions”.</p><p><strong>Right now the Moon is in ${esc(P_NAK[p.nk])}</strong> <span lang="sa">(${esc(P_NAK_D[p.nk])})</span>. <button type="button" class="btn" data-nkgo="${p.nk}">Show me</button></p><p class="fine">Positions are worked out live and drawn against the fixed stars, as Indian (sidereal) astronomy does. Star positions are approximate.</p></div>`;
+  }
+  const n = NAK_SKY[i], S = NAKSHATRA_SYL[i], span = 360 / 27, a0 = i * span, a1 = a0 + span;
+  const dm = x => { const r = Math.floor(x / 30), d = x - r * 30, deg = Math.floor(d + 1e-9), mn = Math.round((d - deg) * 60); return `${P_RASI[r]} ${deg}°${mn ? String(mn).padStart(2, "0") + "′" : ""}`; };
+  const nx = skyNextEntry(i);
+  const fests = (NAK_FEST[i] || []).map(id => FESTLIST.find(r => r[0] === id)).filter(Boolean);
+  return `<div class="sk-p">
+    <p class="sk-num">Nakṣatra ${i + 1} of 27</p>
+    <h2>${esc(S[0])} <span lang="sa">${esc(S[1])}</span></h2>
+    <p class="sk-m">${esc(n.m)}</p>
+    <dl class="sk-dl">
+      <div><dt>Symbol</dt><dd>${esc(n.sym)}</dd></div>
+      <div><dt>Deity</dt><dd>${esc(n.dv)}</dd></div>
+      <div><dt>Ruling planet</dt><dd>${esc(n.lord)}</dd></div>
+      <div><dt>Span of sky</dt><dd>${dm(a0)} to ${a1 >= 360 ? "Meṣa 0°" : dm(a1)}</dd></div>
+      <div><dt>Main stars</dt><dd>${n.st.map(s => esc(s[0])).join(", ")}${n.many ? ", and many faint stars" : ""}</dd></div>
+      <div><dt>Moon</dt><dd>${nx.now ? "<strong>The Moon is in this nakṣatra right now.</strong>" : `Next enters ${new Date(nx.t).toLocaleString(undefined, {weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit"})}, and stays about a day.`}</dd></div>
+    </dl>
+    ${NAK_STORY[i] ? `<p class="sk-story">${esc(NAK_STORY[i])}</p>` : ""}
+    <h3>Name syllables</h3>
+    <p class="sk-syl">${S[2].map((s, k) => `<span title="Pāda ${k + 1}" lang="hi">${esc(s)}</span>`).join("")}</p>
+    <p>A child born with the Moon in ${esc(S[0])} is often given a name starting with one of these sounds, one for each quarter (pāda).</p>
+    <p class="sk-act"><a class="btn" href="#/names/nak/${i}">Baby names for ${esc(S[0])}</a><a class="btn ghost" href="#/t/hindu-calendar">Nakṣatras in the calendar</a></p>
+    ${fests.length ? `<h3>Festivals of this star</h3><p class="fx-l">${fests.map(r => `<a class="chip-s" href="#/festivals/${r[0]}">${esc(r[1])}</a>`).join("")}</p>` : ""}
+    <p class="sk-nav"><button type="button" class="btn ghost sm" data-nkgo="${(i + 26) % 27}">← ${esc(NAKSHATRA_SYL[(i + 26) % 27][0])}</button><button type="button" class="btn ghost sm" data-nkgo="${(i + 1) % 27}">${esc(NAKSHATRA_SYL[(i + 1) % 27][0])} →</button></p>
+  </div>`;
+}
+function pageSky(sel){
+  SKY_SEL = sel != null && sel !== "" && +sel >= 0 && +sel < 27 ? +sel : null;
+  return `<section class="wrap page sky">
+    <p class="crumb"><a href="#/concepts">Concepts</a> / <a href="#/t/hindu-calendar">The Hindu calendar</a></p>
+    <header class="sec-head">${arch("moon", "#1B2050", "arch sec-arch")}<div><p class="page-dev" lang="sa">नक्षत्र मण्डल</p><h1>The night sky of the 27 nakṣatras</h1>
+      <p class="lede">The Moon’s path through the stars, as the ṛṣis divided it. Tap any part of the circle to meet its stars, deity and symbol, see when the Moon will next be there, and find baby names for it.</p></div></header>
+    <div class="sk-wrap"><div class="sk-map" id="skmap">${skySvg(SKY_SEL)}</div><aside id="skpanel" aria-live="polite">${skyPanel(SKY_SEL)}</aside></div>
+    <nav class="chips sk-chips" aria-label="All nakṣatras">${NAKSHATRA_SYL.map((s, i) => `<button type="button" class="chip${SKY_SEL === i ? " on" : ""}" data-nkgo="${i}">${i + 1}. ${esc(s[0])}</button>`).join("")}</nav>
+  </section>`;
+}
+function skySelect(i){
+  SKY_SEL = i; const m = document.getElementById("skmap"), p = document.getElementById("skpanel"); if (!m || !p) return;
+  m.innerHTML = skySvg(i); p.innerHTML = skyPanel(i);
+  document.querySelectorAll(".sk-chips .chip").forEach((c, k) => c.classList.toggle("on", k === i));
+  history.replaceState(null, "", "#/sky/" + i);
+  if (matchMedia("(max-width:900px)").matches) p.scrollIntoView({block:"start", behavior:"smooth"});
+  langAfterPanel && langAfterPanel(p);
+}
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-nk]"); if (w){ skySelect(+w.dataset.nk); return; }
+  const b = e.target.closest("[data-nkgo]"); if (b){ skySelect(+b.dataset.nkgo); }
+});
+
 /* ---------- router ---------- */
 function route(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -5768,13 +5959,14 @@ function route(){
   else if (parts[0] === "about") html = pageAbout();
   else if (parts[0] === "timeline") html = pageTimeline(parts[1]);
   else if (parts[0] === "yoga") html = pageYoga();
-  else if (parts[0] === "names"){ if (parts[1] !== undefined) NM.f = {q: parts.slice(1).join("/"), g:"", l:"", n:"", story:false}; html = pageNames(); }
+  else if (parts[0] === "names"){ if (parts[1] === "nak") NM.f = {q:"", g:"", l:"", n:String(parseInt(parts[2], 10) || 0), story:false}; else if (parts[1] !== undefined) NM.f = {q: parts.slice(1).join("/"), g:"", l:"", n:"", story:false}; html = pageNames(); }
   else if (parts[0] === "manusmriti") html = pageManu(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
   else if (parts[0] === "gita") html = pageGita(parts[1], parts[1] === "s" ? parts.slice(2).join("/") : parts[2]);
   else if (parts[0] === "relations") html = pageRelations(parts[1], parts[2]);
   else if (parts[0] === "search") html = pageSearch(parts.slice(1).join("/"));
   else if (parts[0] === "saved") html = pageSaved();
   else if (parts[0] === "paths") html = pagePaths(parts[1]);
+  else if (parts[0] === "sky"){ html = pageSky(parts[1]); tab = "concepts"; }
   else html = notFound();
   const main = $("#main");
   if ("speechSynthesis" in window) try { speechSynthesis.cancel(); } catch (e) {}
