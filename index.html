@@ -1030,6 +1030,61 @@ a.td-card:hover{ border-color:var(--accent); }
 .tt-big{font-size:2.6rem;font-weight:700;color:#FFD27A;margin:.3rem 0}
 @media (max-width:640px){.av-grid{grid-template-columns:repeat(2,1fr)}.tt-pair{grid-template-columns:1fr}.tt-or{text-align:center}.kg-head{flex-direction:column}.kg-arch{width:64px;flex-basis:auto}}
 @media (prefers-reduced-motion:reduce){.kg-card,.av-card,.tt-card{transition:none}}
+
+/* ---------- Kids' corner: 3D stage ---------- */
+.kg-3d{display:inline-block;padding:0 .4em;border-radius:6px;background:#7A1230;color:#FFE08A;font-size:.75em;letter-spacing:.05em}
+.k3-load{display:grid;place-items:center;gap:.8rem;aspect-ratio:16/9;border-radius:20px;background:radial-gradient(circle at 50% 40%,#4a2350,#14081e);color:#ffe9c4}
+.k3-load span{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,210,122,.25);border-top-color:#FFD27A;animation:k3spin 1s linear infinite}
+@keyframes k3spin{to{transform:rotate(360deg)}}
+.k3{position:relative;width:100%;border-radius:20px;overflow:hidden;background:#120818;box-shadow:0 18px 50px rgba(30,10,40,.45);user-select:none;-webkit-user-select:none;touch-action:none;font-family:Georgia,serif}
+.k3:fullscreen{border-radius:0;height:100%!important}
+.k3-cv{display:block;width:100%!important;height:100%!important;outline:none}
+.k3-hud{position:absolute;top:10px;left:10px;right:120px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.k3-chip{background:rgba(20,8,24,.62);color:#FFF1D6;border:1px solid rgba(255,210,122,.45);border-radius:999px;padding:.25em .8em;font-weight:700;font-size:clamp(12px,1.6vw,16px);backdrop-filter:blur(4px);letter-spacing:.02em}
+.k3-dim{opacity:.3}
+.k3-prog{position:relative;min-width:150px;overflow:hidden}
+.k3-prog b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(194,30,58,.75),rgba(255,180,60,.75))}
+.k3-prog em{position:relative;font-style:normal}
+.k3-tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.k3-tools button{background:rgba(20,8,24,.62);color:#FFF1D6;border:1px solid rgba(255,210,122,.45);border-radius:10px;padding:.3em .55em;font:700 12px Georgia,serif;cursor:pointer}
+.k3-prompt{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px) scale(.9);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;text-align:center;font-weight:700;font-size:clamp(18px,3vw,32px);color:#fff;text-shadow:0 3px 0 #3a0a10,0 0 18px rgba(255,140,40,.7);max-width:88%}
+.k3-prompt.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.k3-prompt.gold{color:#FFE08A}
+.k3-prompt.bad{color:#FFB0A0}
+.k3-prompt.story{top:auto;bottom:14px;font-size:clamp(13px,1.7vw,17px);font-weight:400;text-shadow:none;background:rgba(20,8,24,.78);border:1px solid rgba(255,210,122,.5);border-radius:14px;padding:.6em 1em;color:#FFF1D6;line-height:1.4;max-width:min(92%,640px)}
+.k3-prompt.story small{display:block;color:#FFD27A;font-weight:700;font-size:.85em;letter-spacing:.05em;text-transform:uppercase}
+.k3-bars i{position:absolute;left:0;right:0;height:0;background:#000;transition:height .5s;z-index:2}
+.k3-bars i:first-child{top:0}.k3-bars i:last-child{bottom:0}
+.k3.cine .k3-bars i{height:9%}
+.k3.cine .k3-hud,.k3.cine .k3-pad,.k3.cine .k3-guide{opacity:0}
+.k3-cap{position:absolute;left:0;right:0;bottom:11%;display:flex;justify-content:center;z-index:3;padding:0 4%}
+.k3-cap-in{max-width:720px;width:100%;background:linear-gradient(180deg,rgba(255,247,230,.96),rgba(249,227,191,.96));border:3px solid #E8A317;border-radius:16px;padding:.8em 1.1em .6em;box-shadow:0 10px 30px rgba(0,0,0,.4);color:#2a1a0e;transform:translateY(12px);opacity:0;transition:transform .35s,opacity .35s}
+.k3-cap.in .k3-cap-in{transform:none;opacity:1}
+.k3-who{display:block;font-weight:700;color:#7A1230;font-size:clamp(12px,1.5vw,14px);letter-spacing:.06em;text-transform:uppercase}
+.k3-cap p{margin:.25em 0 .4em;font-size:clamp(14px,2vw,19px);line-height:1.45;min-height:2.9em}
+.k3-cap-b{display:flex;justify-content:space-between;gap:.5rem}
+.k3-cap-b button{font:700 13px Georgia,serif;border-radius:999px;padding:.35em 1em;cursor:pointer;border:1.5px solid #C2571A;background:transparent;color:#7A1230}
+.k3-cap-b .k3-next{background:#C2571A;color:#fff}
+.k3-ov{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(20,6,24,.35),rgba(20,6,24,.82));z-index:4;padding:4%}
+.k3-title{text-align:center;color:#FFF1D6;max-width:560px}
+.k3-title h2{font-size:clamp(26px,5vw,52px);margin:.1em 0;color:#FFD27A;text-shadow:0 4px 0 #5a0f1e,0 0 30px rgba(255,150,50,.5)}
+.k3-dev{font-size:clamp(16px,2.4vw,22px);margin:0;color:#ffb86b}
+.k3-title p{font-size:clamp(13px,1.8vw,17px);line-height:1.45}
+.k3-go{font:700 clamp(16px,2.4vw,22px) Georgia,serif;padding:.55em 1.8em;border-radius:999px;border:0;cursor:pointer;color:#3a0a10;background:linear-gradient(180deg,#FFE08A,#E8A317);box-shadow:0 6px 0 #9a5a0a,0 10px 30px rgba(255,170,40,.5);margin:.6em 0}
+.k3-go:active{transform:translateY(3px);box-shadow:0 3px 0 #9a5a0a}
+.k3-keys{opacity:.8;font-size:13px!important}
+.k3-big{font-size:clamp(40px,8vw,72px)!important;font-weight:700;color:#FFE08A;margin:.1em 0!important}
+.k3-link{color:#FFD27A}
+.k3-guide{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-weight:700;font-size:clamp(16px,2.6vw,26px);padding:.2em .9em;border-radius:999px;color:#fff;background:rgba(20,8,24,.55);pointer-events:none;transition:opacity .2s}
+.k3-guide.go{background:linear-gradient(180deg,#FFE08A,#E8A317);color:#5a0f1e;animation:k3pulse .5s ease-in-out infinite alternate}
+.k3-guide.off{opacity:0}
+@keyframes k3pulse{to{transform:translateX(-50%) scale(1.12)}}
+.k3-pad{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:10px;align-items:flex-end;pointer-events:none}
+.k3-pad .sp{flex:1}
+.k3-pad button{pointer-events:auto;width:64px;height:64px;border-radius:50%;font-size:26px;border:2px solid rgba(255,210,122,.7);background:rgba(20,8,24,.55);color:#FFF1D6;touch-action:none}
+.k3-pad button.on{background:rgba(255,190,80,.6)}
+.k3-pad button.big{width:78px;height:78px;background:rgba(194,30,58,.7)}
+@media (prefers-reduced-motion:reduce){.k3-guide.go{animation:none}}
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -4722,7 +4777,7 @@ function pageHome(){
       ${SECTIONS.map(s => `<a class="sec-tile" href="#/${s.id}">${arch(s.em, s.col)}<span class="tile-dev" lang="hi">${s.dev}</span><span class="tile-name">${s.name}</span><span class="tile-tag">${esc(s.blurb)}</span></a>`).join("")}
       <a class="sec-tile" href="#/paths">${arch("book","#C2571A")}<span class="tile-dev" lang="hi">सीखें</span><span class="tile-name">Learning paths</span><span class="tile-tag">Short guided lessons, such as Hinduism in 10 steps or the Gītā in 18 days, each ending with a quiz.</span></a>
       <a class="sec-tile" href="#/sky">${arch("moon","#1B2050")}<span class="tile-dev" lang="sa">नक्षत्र</span><span class="tile-name">The 27 nakṣatras</span><span class="tile-tag">A star map of the Moon’s path: tap a lunar mansion for its stars, deity, symbol and name syllables.</span></a>
-      <a class="sec-tile" href="#/kids">${arch("bow","#7A1230")}<span class="tile-dev" lang="hi">बाल कोना</span><span class="tile-name">Kids’ corner</span><span class="tile-tag">Five games for ages 10 and up: Arjuna’s aim, Hanumān’s leap, the churning of the ocean and more.</span></a>
+      <a class="sec-tile" href="#/kids">${arch("bow","#7A1230")}<span class="tile-dev" lang="hi">बाल कोना</span><span class="tile-name">Kids’ corner</span><span class="tile-tag">Five story games for ages 10 and up, including 3D adventures with Hanumān and Abhimanyu.</span></a>
       <a class="sec-tile" href="#/timeline">${arch("cycle","#1F4E8C")}<span class="tile-dev" lang="sa">कालनदी</span><span class="tile-name">River of Time</span><span class="tile-tag">Float from the dawn of creation through the four yugas to today, one glowing moment at a time.</span></a>
       <a class="sec-tile" href="#/t/hindu-calendar">${arch("moon","#3E4FA0")}<span class="tile-dev" lang="sa">पञ्चाङ्ग</span><span class="tile-name">The Hindu calendar</span><span class="tile-tag">Learn to read a pañcāṅga from the basics, with today’s tithi and nakṣatra worked out live.</span></a>
       <a class="sec-tile" href="#/relations">${arch("family","#7A1230")}<span class="tile-dev" lang="hi">वंशावली</span><span class="tile-name">Relations</span><span class="tile-tag">Family trees of gods, sages and kings, including their lesser-known relatives. Double-click anyone to see their story and ancestry.</span></a>
@@ -6000,7 +6055,7 @@ document.addEventListener("click", e => {
 
 /* =================== KIDS' CORNER: five games for ages 10 and up =================== */
 const KG = {raf:0, off:[], sound:true, ac:null};
-function kgStop(){ cancelAnimationFrame(KG.raf); KG.raf = 0; KG.off.forEach(f => f()); KG.off = []; }
+function kgStop(){ if (KG.k3) try { KG.k3.stop(); } catch (e) {} cancelAnimationFrame(KG.raf); KG.raf = 0; KG.off.forEach(f => f()); KG.off = []; }
 function kgBest(id, v){ const k = "darshan.kids." + id; try { const b = +localStorage.getItem(k) || 0; if (v != null && v > b){ localStorage.setItem(k, v); return v; } return b; } catch (e) { return 0; } }
 function kgTone(f, d, type, vol){
   if (!KG.sound) return;
@@ -6267,45 +6322,13 @@ function gameAvatar(box, done){
   kgOn(wrap, "click", onClick);
 }
 
-/* ---------- 5. Time Traveller ---------- */
-function gameTime(box, done){
-  const wrap = document.createElement("div"); wrap.className = "tt-game"; box.appendChild(wrap);
-  if (!RV.data){ wrap.innerHTML = `<p class="lede">Loading the River of Time…</p>`; rvLoad(); const iv = setInterval(() => { if (RV.data){ clearInterval(iv); wrap.remove(); gameTime(box, done); } }, 300); KG.off.push(() => clearInterval(iv)); return; }
-  const ord = (RV.order.length ? RV.order : (() => { const o = []; RV.data.reaches.forEach(r => { const L = RV.data.events.filter(e => e.r === r.id); if (r.id === "kali") L.sort((a, b) => a.y - b.y); L.forEach(e => o.push(e.id)); }); return o; })()).filter(id => id !== "now");
-  const S = {round:0, score:0, streak:0, pair:null, answered:false, timer:null, left:0};
-  const pick = () => { let a, b; do { a = Math.floor(Math.random() * ord.length); b = Math.floor(Math.random() * ord.length); } while (Math.abs(a - b) < 4); return Math.random() < .5 ? [a, b] : [b, a]; };
-  const when = e => e.p || RV.data.reaches.find(r => r.id === e.r).t;
-  const next = () => {
-    if (S.round >= 10){ clearInterval(S.timer); kgBest("time", S.score); done(S.score);
-      wrap.innerHTML = `<div class="tt-end"><h3>${S.score >= 900 ? "Master of time!" : S.score >= 500 ? "Great time travelling!" : "Good start, traveller!"}</h3><p class="tt-big">${S.score} points</p><p>Best: ${kgBest("time")}</p><p><button type="button" class="btn" data-tt="again">Play again</button> <a class="btn ghost" href="#/timeline">Explore the River of Time</a></p></div>`; return; }
-    S.round++; S.pair = pick(); S.answered = false; S.left = 12; draw();
-    clearInterval(S.timer); S.timer = setInterval(() => { if (S.answered) return; S.left -= 0.1; const r = wrap.querySelector(".tt-ring i"); if (r) r.style.width = (S.left / 12 * 100) + "%"; if (S.left <= 0){ answer(-1); } }, 100);
-  };
-  const draw = (res) => {
-    const [a, b] = S.pair, E = [RV.by[ord[a]], RV.by[ord[b]]];
-    wrap.innerHTML = `<div class="tt-top"><span>Round ${S.round} of 10</span><span>Score <strong>${S.score}</strong>${S.streak > 1 ? ` · streak ×${S.streak}` : ""}</span></div>
-      <p class="tt-q">Which came first?</p><div class="tt-ring"><i style="width:${S.left / 12 * 100}%"></i></div>
-      <div class="tt-pair">${E.map((e, k) => { const first = (k === 0 ? a < b : b < a); const cls = res ? (first ? " right" : " wrong") : ""; return `<button type="button" class="tt-card${cls}" data-tt="${k}" ${res ? "disabled" : ""} style="--sc:${e.c}"><span class="tt-em">${emblem(e.em)}</span><strong>${esc(e.t)}</strong><span lang="sa">${esc(e.d)}</span>${res ? `<span class="tt-when">${esc(when(e))}</span>` : ""}</button>`; }).join(`<span class="tt-or">or</span>`)}</div>
-      ${res ? `<p class="tt-res">${res}</p><p><button type="button" class="btn" data-tt="next">${S.round >= 10 ? "See my score" : "Next →"}</button> <a href="#/timeline/${E[0].id}" class="btn ghost sm">Read: ${esc(E[0].t)}</a></p>` : ""}`;
-  };
-  const answer = k => {
-    if (S.answered) return; S.answered = true; const [a, b] = S.pair, firstK = a < b ? 0 : 1;
-    if (k === firstK){ S.streak++; const pts = 60 + Math.round(S.left * 3) + (S.streak > 1 ? 10 * S.streak : 0); S.score += pts; kgTone(880, .15); kgTone(1175, .22); draw(`Right! +${pts}`); }
-    else { S.streak = 0; kgTone(200, .25, "sawtooth", .05); draw(k < 0 ? "Time’s up!" : "Not quite. The green card came first."); }
-  };
-  kgOn(wrap, "click", e => { const b = e.target.closest("[data-tt]"); if (!b) return; const v = b.dataset.tt;
-    if (v === "next") next(); else if (v === "again"){ S.round = 0; S.score = 0; S.streak = 0; next(); } else answer(+v); });
-  KG.off.push(() => clearInterval(S.timer));
-  wrap.innerHTML = `<div class="tt-end"><h3>Time Traveller</h3><p>Two moments from the River of Time appear. Tap the one that happened <strong>first</strong>. Be quick: faster answers and streaks score more. Ten rounds.</p><p><button type="button" class="btn" data-tt="again">Start</button></p></div>`;
-}
-
 /* ---------- the Kids' corner pages ---------- */
 const KGAMES = [
   {id:"arrow", t:"Arjuna’s Aim", d:"मत्स्य-भेद", em:"bow", col:"#7A1230", run:gameArrow, how:"Tap the game, or press Space, to shoot. Hit the eye of the turning fish when it reaches the top. From level 3 the target hides in clouds and you must aim by its reflection in the water, just as Arjuna did.", story:["#/timeline/draupadi", "Arjuna wins Draupadī"], best:"points"},
-  {id:"leap", t:"Hanumān’s Leap", d:"समुद्र-लङ्घन", em:"gada", col:"#C2571A", run:gameLeap, how:"Tap, or press Space or ↑, to rise. Dodge the storm clouds and the waves, and catch the golden gifts. Reach 100 yojanas to land in Laṅkā.", story:["#/timeline/lanka-leap", "Hanumān leaps to Laṅkā"], best:"points"},
+  {id:"leap", t:"Hanumān’s Leap", d:"समुद्र-लङ्घन", em:"gada", col:"#C2571A", run:gameLeap, three:true, how:"Fly a hundred yojanas across the ocean to Laṅkā. Change lanes and fly high or low to dodge sea rocks, waves and storms, collect Rāma coins, and outwit Surasā and Siṃhikā on the way.", story:["#/timeline/lanka-leap", "Hanumān leaps to Laṅkā"], best:"points"},
   {id:"churn", t:"Churning the Ocean", d:"समुद्र-मन्थन", em:"kalash", col:"#1F4E8C", run:gameChurn, how:"Tap the left and right halves in turn (or ← and →) to pull Vāsuki and turn Mount Mandara. Keep a steady rhythm to raise all 13 treasures. When the hālāhala poison rises, tap Śiva (or Space) before the count runs out.", story:["#/timeline/kurma", "Kūrma: the churning of the ocean"], best:"points"},
   {id:"avatar", t:"The Ten Avatāras", d:"दशावतार", em:"chakra", col:"#2E7D32", run:gameAvatar, how:"The ten avatāras of Viṣṇu are shuffled. Tap one card, then another, to swap them. Put them in the traditional order from Matsya to Kalki in as few moves as you can.", story:["#/t/vishnu", "Viṣṇu and his avatāras"], best:"points"},
-  {id:"time", t:"Time Traveller", d:"काल-यात्री", em:"cycle", col:"#3E4FA0", run:gameTime, how:"Two moments from the River of Time appear. Tap the one that happened first. Quick answers and streaks score more. Ten rounds.", story:["#/timeline", "The River of Time"], best:"points"},
+  {id:"cakra", t:"Abhimanyu’s Cakravyūha", d:"चक्रव्यूह", em:"wheel", col:"#8E2C1B", three:true, how:"Break through seven spinning rings of warriors. Run round each ring, wait for the gap between the banners, and charge through. Raise your shield against arrows, then hold out at the heart of the formation.", story:["#/relations/person/abhimanyu", "Abhimanyu, son of Arjuna"], best:"points"},
 ];
 function pageKids(id){
   kgStop();
@@ -6314,21 +6337,33 @@ function pageKids(id){
     return `<article class="wrap page kids">
       <p class="crumb"><a href="#/kids">Kids’ corner</a></p>
       <header class="kg-head">${arch(g.em, g.col, "arch kg-arch")}<div><p class="page-dev" lang="sa">${esc(g.d)}</p><h1>${esc(g.t)}</h1><p class="lede">${esc(g.how)}</p>
-        <p class="kg-meta"><span>Best: <strong id="kgbest">${kgBest(g.id)}</strong></span><button type="button" class="btn ghost sm" data-kg="sound" aria-pressed="${KG.sound}">${KG.sound ? "Sound on" : "Sound off"}</button><button type="button" class="btn ghost sm" data-kg="restart">Restart</button><a class="btn ghost sm" href="${g.story[0]}">The story: ${esc(g.story[1])}</a></p></div></header>
+        <p class="kg-meta"><span>Best: <strong id="kgbest">${kgBest(g.id)}</strong></span>${g.three ? "" : `<button type="button" class="btn ghost sm" data-kg="sound" aria-pressed="${KG.sound}">${KG.sound ? "Sound on" : "Sound off"}</button>`}<button type="button" class="btn ghost sm" data-kg="restart">Restart</button><a class="btn ghost sm" href="${g.story[0]}">The story: ${esc(g.story[1])}</a></p></div></header>
       <div class="kg-stage" id="kgstage"></div>
       <nav class="kg-more" aria-label="More games">${KGAMES.filter(x => x.id !== g.id).map(x => `<a href="#/kids/${x.id}">${esc(x.t)} →</a>`).join("")}</nav>
     </article>`;
   }
   return `<section class="wrap page kids">
     <p class="crumb"><a href="#/">Home</a></p>
-    <header class="kg-hero"><div><p class="page-dev" lang="hi">बाल कोना</p><h1>Kids’ corner</h1><p class="lede">Five games for ages 10 and up, each built on a story from the epics and Purāṇas. Play, beat your best score, then read the real story.</p></div></header>
-    <div class="kg-grid">${KGAMES.map(x => `<a class="kg-card" href="#/kids/${x.id}" style="--kc:${x.col}">${arch(x.em, x.col)}<span lang="sa">${esc(x.d)}</span><strong>${esc(x.t)}</strong><span class="kg-how">${esc(x.how.split(". ")[0])}.</span><small>${kgBest(x.id) ? `Your best: ${kgBest(x.id)}` : "Play now →"}</small></a>`).join("")}</div>
+    <header class="kg-hero"><div><p class="page-dev" lang="hi">बाल कोना</p><h1>Kids’ corner</h1><p class="lede">Five games for ages 10 and up, each built on a story from the epics and Purāṇas, with story scenes and narration. Play, beat your best score, then read the real story.</p></div></header>
+    <div class="kg-grid">${KGAMES.map(x => `<a class="kg-card" href="#/kids/${x.id}" style="--kc:${x.col}">${arch(x.em, x.col)}<span lang="sa">${esc(x.d)}</span><strong>${esc(x.t)}</strong><span class="kg-how">${esc(x.how.split(". ")[0])}.</span><small>${x.three ? "<b class=kg-3d>3D</b> " : ""}${kgBest(x.id) ? `Your best: ${kgBest(x.id)}` : "Play now →"}</small></a>`).join("")}</div>
     <p class="fine">Games keep your best scores in this browser only. Sounds are made by your device; there are no ads and nothing is collected.</p>
   </section>`;
 }
 function kidsAfter(id){
   const g = KGAMES.find(x => x.id === id), box = document.getElementById("kgstage"); if (!g || !box) return;
-  const start = () => { kgStop(); box.innerHTML = ""; kgParts.length = 0; g.run(box, s => { const b = document.getElementById("kgbest"); if (b) b.textContent = kgBest(g.id); }); const cv = box.querySelector("canvas"); if (cv) cv.focus({preventScroll:true}); };
+  const best = () => { const b = document.getElementById("kgbest"); if (b) b.textContent = kgBest(g.id); };
+  const run2d = () => { kgStop(); box.innerHTML = ""; kgParts.length = 0; if (!g.run){ box.innerHTML = `<p class="lede">This game needs a browser with 3D graphics (WebGL). Try a recent Chrome, Safari, Edge or Firefox.</p>`; return; } g.run(box, s => best()); const cv = box.querySelector("canvas"); if (cv) cv.focus({preventScroll:true}); };
+  const start = () => {
+    if (!g.three) return run2d();
+    kgStop(); box.innerHTML = `<div class="k3-load"><span></span><p>Preparing the scene…</p></div>`;
+    import("./js/kids3d.js?v=5").then(m => {
+      if (location.hash !== "#/kids/" + g.id) return;
+      if (!m.webgl()) return run2d();
+      KG.k3 = m; box.innerHTML = "";
+      m.run(g.id, box, { done: sc => { kgBest(g.id, sc); best(); return kgBest(g.id); }, story: g.story[0], restart: start });
+      const cv = box.querySelector("canvas"); if (cv) cv.focus({preventScroll:true});
+    }).catch(() => run2d());
+  };
   start();
   KG.restart = start;
 }
