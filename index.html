@@ -911,6 +911,38 @@ a.td-card:hover{ border-color:var(--accent); }
 .cd-card strong{ line-height:1.25; }
 .cd-card small{ color:var(--muted); }
 .fx-next{ margin:.2rem 0 0; font-size:.88rem; color:#2E8B57; }
+
+/* ---- batch 3: learning paths, quiz ---- */
+.pt-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap:1rem; margin-top:1rem; }
+.pt-card{ display:flex; flex-direction:column; gap:.3rem; padding:1rem 1.1rem 1.1rem; border-radius:18px; border:1px solid var(--rule); background:var(--surface); color:var(--ink); text-decoration:none; transition:transform .25s, box-shadow .25s; }
+.pt-card:hover{ transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(122,18,48,.5); }
+.pt-card .arch{ width:5rem; height:6rem; }
+.pt-card strong{ font-size:1.2rem; }
+.pt-x{ color:var(--muted); font-size:.93rem; }
+.pt-card small{ color:var(--muted); }
+.pt-bar{ display:block; height:8px; border-radius:99px; background:color-mix(in srgb, var(--ink) 10%, transparent); overflow:hidden; margin-top:.4rem; }
+.pt-bar i{ display:block; height:100%; background:linear-gradient(90deg, #F29F05, #C21E3A); border-radius:99px; transition:width .5s; }
+.pt-cnt{ margin:.3rem 0 0; color:var(--muted); font-size:.9rem; }
+.pt-steps{ list-style:none; padding:0; margin:1.5rem 0; counter-reset:none; }
+.pt-steps li{ display:grid; grid-template-columns:2.4rem minmax(0, 1fr) auto; gap:.9rem; align-items:center; padding:.8rem 0; border-bottom:1px dashed var(--rule); }
+.pt-n{ width:2.2rem; height:2.2rem; border-radius:50%; display:grid; place-items:center; font-weight:700; border:2px solid var(--accent); color:var(--accent); }
+.pt-steps li.ok .pt-n{ background:#2E8B57; border-color:#2E8B57; color:#fff; }
+.pt-steps p{ margin:.1rem 0 0; color:var(--muted); font-size:.93rem; }
+.pt-steps a{ text-decoration:none; }
+.btn.sm{ font-size:.82rem; padding:.25rem .7rem; min-height:34px; }
+.quiz{ margin:2rem 0 1rem; padding:1.3rem 1.3rem .8rem; border-radius:18px; border:1px solid var(--rule); background:color-mix(in srgb, #F29F05 6%, var(--surface)); }
+.quiz h2{ margin-top:0; }
+.qz-q{ border:0; padding:.6rem 0 .8rem; margin:0; border-bottom:1px dashed var(--rule); }
+.qz-q legend{ font-weight:700; padding:0; margin-bottom:.4rem; }
+.qz-q label{ display:flex; gap:.55rem; align-items:center; padding:.35rem .5rem; border-radius:10px; cursor:pointer; min-height:40px; }
+.qz-q label:hover{ background:color-mix(in srgb, var(--accent) 6%, transparent); }
+.qz-q.right legend::after{ content:" ✓"; color:#2E8B57; }
+.qz-q.wrong legend::after{ content:" ✗"; color:#C21E3A; }
+.qz-q .is-a{ background:color-mix(in srgb, #2E8B57 14%, transparent); font-weight:600; }
+.qz-why{ margin:.3rem .5rem 0; font-size:.92rem; color:var(--muted); }
+.qz-score{ font-weight:700; margin-left:.6rem; }
+.pt-next{ margin:1.5rem 0; font-size:1.05rem; }
+@media (max-width:600px){ .pt-steps li{ grid-template-columns:2.2rem minmax(0, 1fr); } .pt-steps li .btn{ grid-column:2; justify-self:start; } }
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -924,6 +956,7 @@ a.td-card:hover{ border-color:var(--accent); }
   </div>
   <nav class="nav" aria-label="Main">
     <a href="#/" data-tab="home">Home</a>
+    <a href="#/paths" data-tab="paths">Learn</a>
     <a href="#/about" data-tab="about">About Darshan</a>
     <a href="#/timeline" data-tab="timeline">Timeline</a>
     <a href="#/gita" data-tab="gita">Gītā</a>
@@ -3314,7 +3347,7 @@ function verseCard(c, x){
     <div class="blk hi" data-k="hi"><div class="deva-s" lang="hi"><p>${esc(x.h)}</p></div></div>
     <div class="blk en" data-k="en"><p>${esc(x.e)}</p></div>
     ${x.n ? `<p class="vs-note"><span class="vs-note-k">Note</span> ${esc(x.n)}</p>` : ""}
-    <footer class="vs-foot">${ext(yt("Bhagavad Gita chapter " + c + " verse " + x.v + " recitation"), "Listen", "btn ghost")}<button type="button" class="btn ghost" data-gcopy="${c}.${x.v}">Copy</button>${saveBtn("g", c + "." + x.v, "Gītā " + c + "." + x.v, "#/gita/" + c + "/" + x.v)}</footer>
+    <footer class="vs-foot">${ext(yt("Bhagavad Gita chapter " + c + " verse " + x.v + " recitation"), "Listen", "btn ghost")}${speakBtn("g:" + c + "." + x.v)}<button type="button" class="btn ghost" data-gcopy="${c}.${x.v}">Copy</button>${saveBtn("g", c + "." + x.v, "Gītā " + c + "." + x.v, "#/gita/" + c + "/" + x.v)}</footer>
   </article>`;
 }
 function pageGita(ch, v){
@@ -4599,6 +4632,7 @@ function pageHome(){
     <h2 id="ex-h" class="band-h">Explore</h2>
     <div class="sec-tiles">
       ${SECTIONS.map(s => `<a class="sec-tile" href="#/${s.id}">${arch(s.em, s.col)}<span class="tile-dev" lang="hi">${s.dev}</span><span class="tile-name">${s.name}</span><span class="tile-tag">${esc(s.blurb)}</span></a>`).join("")}
+      <a class="sec-tile" href="#/paths">${arch("book","#C2571A")}<span class="tile-dev" lang="hi">सीखें</span><span class="tile-name">Learning paths</span><span class="tile-tag">Short guided lessons, such as Hinduism in 10 steps or the Gītā in 18 days, each ending with a quiz.</span></a>
       <a class="sec-tile" href="#/timeline">${arch("cycle","#1F4E8C")}<span class="tile-dev" lang="sa">कालनदी</span><span class="tile-name">River of Time</span><span class="tile-tag">Float from the dawn of creation through the four yugas to today, one glowing moment at a time.</span></a>
       <a class="sec-tile" href="#/t/hindu-calendar">${arch("moon","#3E4FA0")}<span class="tile-dev" lang="sa">पञ्चाङ्ग</span><span class="tile-name">The Hindu calendar</span><span class="tile-tag">Learn to read a pañcāṅga from the basics, with today’s tithi and nakṣatra worked out live.</span></a>
       <a class="sec-tile" href="#/relations">${arch("family","#7A1230")}<span class="tile-dev" lang="hi">वंशावली</span><span class="tile-name">Relations</span><span class="tile-tag">Family trees of gods, sages and kings, including their lesser-known relatives. Double-click anyone to see their story and ancestry.</span></a>
@@ -4738,7 +4772,7 @@ function prayerCard(p, open){
     <div class="blk tr" data-k="tr"><h4>Transliteration</h4><div class="roman">${tr}</div></div>
     ${p.h ? `<div class="blk hi" data-k="hi"><h4 lang="hi">हिन्दी अर्थ</h4><div class="deva-s" lang="hi">${p.h.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div></div>` : ""}
     <div class="blk en" data-k="en"><h4>English meaning</h4>${p.e.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div>
-    <footer class="pr-foot"><p class="src">${esc(p.src)}</p><p class="pr-act">${ext(yt(p.q), "Listen on YouTube", "btn")}${ext(spot(p.q), "Spotify", "btn ghost")}<button type="button" class="btn ghost" data-copy="${p.id}">Copy text</button>${saveBtn("p", p.id, p.t, "#/aarti/p/" + p.id)}</p></footer>
+    <footer class="pr-foot"><p class="src">${esc(p.src)}</p><p class="pr-act">${ext(yt(p.q), "Listen on YouTube", "btn")}${ext(spot(p.q), "Spotify", "btn ghost")}${speakBtn("p:" + p.id)}<button type="button" class="btn ghost" data-copy="${p.id}">Copy text</button>${saveBtn("p", p.id, p.t, "#/aarti/p/" + p.id)}</p></footer>
   </article>`;
 }
 function aartiControls(q){
@@ -5406,7 +5440,7 @@ const fdIn = d => { const n = Math.round((d - fdBuild().today) / 86400000); retu
 function homeStart(){
   const up = festUpcoming().find(x => x.r[5] === "great");
   return `<section class="wrap start" aria-labelledby="st-h"><h2 id="st-h" class="vh">Where would you like to begin?</h2>
-    <a class="st-card st-a" href="#/t/dharma">${emblem("om", "st-em")}<span class="st-k">New to Hinduism?</span><strong>Start with the big ideas</strong><span>Dharma, karma, the self, and the paths to the divine, in plain words.</span></a>
+    <a class="st-card st-a" href="#/paths/basics">${emblem("om", "st-em")}<span class="st-k">New to Hinduism?</span><strong>Hinduism in 10 steps</strong><span>A short guided path through the big ideas, with a quick quiz at the end.</span></a>
     <a class="st-card st-b" href="#/aarti">${emblem("diya", "st-em")}<span class="st-k">Looking for a prayer?</span><strong>Open the Aarti Saṅgraha</strong><span>Āratīs, mantras and ślokas in Sanskrit, with Hindi and English meanings.</span></a>
     <a class="st-card st-c" href="${up ? `#/festivals/${up.r[0]}` : "#/festivals"}">${emblem("rangoli", "st-em")}<span class="st-k">What’s the next festival?</span><strong>${up ? esc(up.r[1]) : "Festivals through the year"}</strong><span>${up ? `${fdFmt(up.d)}, ${fdIn(up.d)}. Its story, rituals and prayers.` : "Stories, rituals and prayers for every festival."}</span></a>
   </section>`;
@@ -5554,6 +5588,171 @@ function festCountdown(){
     <p class="fine">Dates are worked out for your time zone from the tithi at sunrise (or in the evening, for festivals kept at night). They can differ by a day from India or from your local temple.</p></section>`;
 }
 
+/* =================== Learning paths with quizzes =================== */
+const PATHS = [
+ {id:"basics", t:"Hinduism in 10 steps", d:"सनातन धर्म के मूल", em:"om", col:"#C2571A",
+  x:"The big ideas, one short read at a time: what dharma and karma mean, who we are, how people worship, and where the teachings come from.",
+  steps:[
+   ["Dharma: the right way to live","Duty, order and what holds a life and a society together.","#/t/dharma"],
+   ["Karma: actions have results","Why what we do shapes what comes back to us.","#/t/karma"],
+   ["The self and the absolute","Ātman and Brahman: the Upaniṣads’ answer to “who am I?”","#/t/atman-brahman"],
+   ["Mokṣa: freedom","The goal beyond rebirth, and how different schools describe it.","#/t/moksha"],
+   ["Four paths to the divine","Knowledge, devotion, selfless action and meditation.","#/t/four-paths"],
+   ["Four aims and four stages of life","Dharma, artha, kāma, mokṣa, and student to renunciant.","#/t/aims-stages"],
+   ["Oṃ, the sacred sound","Why so many prayers begin and end with it.","#/t/om"],
+   ["The divine in many forms","Viṣṇu, Śiva, the Goddess, Gaṇeśa and more, and how they relate.","#/deities"],
+   ["Pūjā: worship at home and in the temple","What happens in a pūjā, step by step.","#/t/puja"],
+   ["The scriptures","From the Vedas and Upaniṣads to the epics and the Gītā.","#/t/vedas"]],
+  quiz:[
+   ["Which English phrase is closest to “dharma”?",["Right conduct and duty","A temple festival","A string of prayer beads","The cycle of the ages"],0,"Dharma means what upholds life: duty, right conduct and the natural order."],
+   ["What does the idea of karma teach?",["Actions bring results, in this life or a later one","Everything is fixed by fate","Only rituals matter","The gods reward at random"],0,"Karma means action, and the results that action brings."],
+   ["What is the name for liberation from the cycle of rebirth?",["Mokṣa","Artha","Kāma","Saṃsāra"],0,"Mokṣa is liberation; saṃsāra is the cycle it frees one from."],
+   ["Which list gives the four stages of life (āśramas)?",["Student, householder, forest-dweller, renunciant","Child, youth, adult, elder","Priest, warrior, merchant, worker","Morning, noon, evening, night"],0,"Brahmacarya, gṛhastha, vānaprastha and saṃnyāsa."],
+   ["Which scripture is a dialogue between Kṛṣṇa and Arjuna?",["The Bhagavad Gītā","The Ṛgveda","The Rāmāyaṇa","The Manusmṛti"],0,"The Gītā is spoken on the battlefield of Kurukṣetra, in the Mahābhārata."]]},
+ {id:"ramayana", t:"The Rāmāyaṇa in 10 moments", d:"रामायण", em:"bow", col:"#C2571A",
+  x:"Follow Rāma from his birth in Ayodhyā to the return home and the first telling of the poem, on the River of Time.",
+  steps:[
+   ["Rāma is born","The four princes of Ayodhyā.","#/timeline/rama-birth"],
+   ["The broken bow","Rāma wins Sītā at Janaka’s court.","#/timeline/sita-svayamvara"],
+   ["Fourteen years of exile","Kaikeyī’s boons and Bharata’s loyalty.","#/timeline/exile"],
+   ["Sītā is carried away","The golden deer and the brave Jaṭāyu.","#/timeline/sita-abducted"],
+   ["Hanumān and Sugrīva","A friendship that changes everything.","#/timeline/hanuman-meets"],
+   ["The leap to Laṅkā","Hanumān finds Sītā.","#/timeline/lanka-leap"],
+   ["The bridge across the sea","Nala, Nīla and the floating stones.","#/timeline/setu"],
+   ["The victory over Rāvaṇa","Remembered every year at Dussehrā.","#/timeline/ravana-slain"],
+   ["The return home","The lamps of Ayodhyā and Rāma’s reign.","#/timeline/return-ayodhya"],
+   ["Lava, Kuśa and Vālmīki","How the first poem was first sung.","#/timeline/lava-kusha"]],
+  quiz:[
+   ["Who was Rāma’s father?",["Daśaratha","Janaka","Sugrīva","Vasiṣṭha"],0,"King Daśaratha of Ayodhyā; Janaka was Sītā’s father."],
+   ["How long was Rāma’s exile?",["Fourteen years","Twelve years","Seven years","Eighteen years"],0,"Kaikeyī asked for fourteen years of exile in the forest."],
+   ["Who composed the original Sanskrit Rāmāyaṇa?",["Vālmīki","Vyāsa","Tulsīdās","Kālidāsa"],0,"Vālmīki, the ādi-kavi. Tulsīdās retold it in Awadhi centuries later."],
+   ["Who leapt across the sea to find Sītā?",["Hanumān","Lakṣmaṇa","Aṅgada","Jāmbavān"],0,"Hanumān’s leap is told in the Sundara Kāṇḍa."],
+   ["Which festival recalls Rāma’s return to Ayodhyā in North Indian tradition?",["Dīpāvalī","Holī","Oṇam","Poṅgal"],0,"The people of Ayodhyā lit rows of lamps to welcome him home."]]},
+ {id:"mahabharata", t:"The Mahābhārata in 10 moments", d:"महाभारत", em:"chakra", col:"#8E2C48",
+  x:"The great epic of the Kurus, from Bhīṣma’s vow to the war at Kurukṣetra and Kṛṣṇa’s departure.",
+  steps:[
+   ["Śakuntalā and Bharata","After whom India is named.","#/timeline/shakuntala"],
+   ["Bhīṣma’s vow","A son gives up his throne and marriage.","#/timeline/bhishma-vow"],
+   ["Vyāsa and his epic","The sage who is also part of the story.","#/timeline/vyasa"],
+   ["The house of lac","The Pāṇḍavas escape a fire.","#/timeline/lac-house"],
+   ["Arjuna wins Draupadī","The great bow and the turning target.","#/timeline/draupadi"],
+   ["Indraprastha","A shining capital and a jealous cousin.","#/timeline/indraprastha"],
+   ["The game of dice","Everything is lost, and Draupadī is saved.","#/timeline/dice"],
+   ["Kurukṣetra and the Gītā","The war, and the teaching spoken before it.","#/timeline/kurukshetra"],
+   ["Bhīṣma on his bed of arrows","Last lessons on dharma.","#/timeline/bhishma-arrows"],
+   ["Kṛṣṇa leaves the world","The end of an age.","#/timeline/krishna-departs"]],
+  quiz:[
+   ["Who dictated the Mahābhārata, with Gaṇeśa as his scribe?",["Vyāsa","Vālmīki","Nārada","Bhīṣma"],0,"Kṛṣṇa Dvaipāyana Vyāsa, who is also the Pāṇḍavas’ grandfather."],
+   ["What did Bhīṣma vow?",["Never to marry or claim the throne","To defeat Paraśurāma","To live in the forest","To serve Kṛṣṇa"],0,"So that his father could marry Satyavatī."],
+   ["Where was the Bhagavad Gītā spoken?",["Kurukṣetra","Ayodhyā","Dvārakā","Mathurā"],0,"On the battlefield, just before the war began."],
+   ["How many days did the war last?",["Eighteen","Fourteen","Seven","Thirty"],0,"Eighteen days, like the Gītā’s eighteen chapters and the epic’s eighteen books."],
+   ["Who was the wife of all five Pāṇḍavas?",["Draupadī","Kuntī","Gāndhārī","Subhadrā"],0,"Kuntī was their mother; Gāndhārī was the Kauravas’ mother."]]},
+ {id:"gita", t:"The Gītā in 18 days", d:"भगवद्गीता", em:"wheel", col:"#B5652A",
+  x:"One chapter a day. Each opens with its Sanskrit, a transliteration and meanings in Hindi and English.",
+  steps:[
+   ["Arjuna’s despair","Facing his own family, Arjuna lays down his bow.","#/gita/1"],
+   ["The undying self","The self is never born and never dies; act without clinging to results (2.47).","#/gita/2"],
+   ["The yoga of action","Work done as an offering does not bind.","#/gita/3"],
+   ["Knowledge, and why the divine comes","“Whenever dharma declines…” (4.7–8).","#/gita/4"],
+   ["Renunciation within action","Giving up attachment, not work.","#/gita/5"],
+   ["Meditation","Lift yourself by yourself (6.5).","#/gita/6"],
+   ["Knowing the divine in all things","Like pearls on a thread.","#/gita/7"],
+   ["The imperishable","What we remember at the end.","#/gita/8"],
+   ["The royal secret","A leaf, a flower, a fruit, water, offered with love (9.26).","#/gita/9"],
+   ["Divine glories","“I am the radiance in all that shines.”","#/gita/10"],
+   ["The cosmic form","Arjuna sees the universe in Kṛṣṇa.","#/gita/11"],
+   ["The path of devotion","The qualities of one dear to God.","#/gita/12"],
+   ["The field and its knower","Body, mind and the witness within.","#/gita/13"],
+   ["The three guṇas","Sattva, rajas and tamas.","#/gita/14"],
+   ["The supreme person","The upside-down tree of the world.","#/gita/15"],
+   ["Divine and demonic qualities","Fearlessness, kindness, truth, and their opposites.","#/gita/16"],
+   ["Three kinds of faith","Food, worship and giving, by the guṇas.","#/gita/17"],
+   ["Freedom through surrender","“Take refuge in me alone” (18.66).","#/gita/18"]],
+  quiz:[
+   ["To whom does Kṛṣṇa speak the Gītā?",["Arjuna","Yudhiṣṭhira","Bhīṣma","Sañjaya"],0,"Sañjaya narrates it to the blind king Dhṛtarāṣṭra."],
+   ["What does verse 2.47 say your right is to?",["Action alone, never its fruits","The fruits of action","Rest from action","Victory in battle"],0,"“Karmaṇy evādhikāras te mā phaleṣu kadācana.”"],
+   ["How many chapters does the Gītā have?",["Eighteen","Twelve","Twenty-four","Seven hundred"],0,"Eighteen chapters, about 700 verses."],
+   ["What does Arjuna see in chapter 11?",["Kṛṣṇa’s cosmic form","Rāma’s coronation","The churning of the ocean","Mount Kailāsa"],0,"The viśvarūpa, the form containing the whole universe."],
+   ["What are the three guṇas?",["Sattva, rajas and tamas","Brahmā, Viṣṇu and Śiva","Past, present and future","Body, speech and mind"],0,"Purity, passion and inertia, explained in chapter 14."]]},
+ {id:"time", t:"Time and the calendar in 4 steps", d:"काल और पञ्चाङ्ग", em:"moon", col:"#3E4FA0",
+  x:"From the yugas and kalpas to reading today’s tithi on a pañcāṅga.",
+  steps:[
+   ["Time and the cosmos","Yugas, manvantaras and the day of Brahmā.","#/t/time-cosmos"],
+   ["The River of Time","Float from the dawn of a kalpa to today.","#/timeline"],
+   ["How to read a pañcāṅga","Tithi, nakṣatra, months and the extra month.","#/t/hindu-calendar"],
+   ["Festivals through the year","See what is coming up next.","#/festivals"]],
+  quiz:[
+   ["How far must the Moon move ahead of the Sun for one tithi to pass?",["12°","30°","1°","13°20′"],0,"Thirty tithis of 12° make a lunar month."],
+   ["What is Amāvasyā?",["The new moon","The full moon","The eleventh day","The extra month"],0,"Pūrṇimā is the full moon."],
+   ["What is an adhika māsa?",["An extra lunar month added to keep up with the Sun","A month of fasting","The first month of the year","A solar month"],0,"It is added about every 32½ months."],
+   ["When does Kali Yuga begin, by traditional reckoning?",["3102 BCE","57 BCE","78 CE","1000 BCE"],0,"57 BCE starts the Vikram Saṃvat and 78 CE the Śaka era."],
+   ["Which is the longest of the four yugas?",["Satya","Tretā","Dvāpara","Kali"],0,"Satya lasts 1,728,000 years; Kali, the shortest, 432,000."]]},
+];
+const PT_KEY = "darshan.paths.v1";
+const ptGet = () => { try { return JSON.parse(localStorage.getItem(PT_KEY) || "{}"); } catch (e) { return {}; } };
+const ptPut = v => { try { localStorage.setItem(PT_KEY, JSON.stringify(v)); } catch (e) {} };
+function ptProg(p){ const s = ptGet()[p.id] || {}; return {done:(s.done || []).length, of:p.steps.length, quiz:s.quiz}; }
+function pagePaths(id){
+  if (id){
+    const p = PATHS.find(x => x.id === id); if (!p) return notFound();
+    const st = ptGet()[p.id] || {}, done = new Set(st.done || []);
+    return `<article class="wrap page path">
+      <p class="crumb"><a href="#/paths">Learning paths</a></p>
+      <header class="banner">${arch(p.em, p.col, "arch banner-arch")}<div class="banner-text"><p class="page-dev" lang="hi">${esc(p.d)}</p><h1>${esc(p.t)}</h1><p class="lede">${esc(p.x)}</p>
+        <div class="pt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${p.steps.length}" aria-valuenow="${done.size}" aria-label="Steps done"><i style="width:${Math.round(done.size / p.steps.length * 100)}%"></i></div><p class="pt-cnt">${done.size} of ${p.steps.length} done${st.quiz != null ? ` · quiz: ${st.quiz} of ${p.quiz.length}` : ""}</p></div></header>
+      <ol class="pt-steps">${p.steps.map(([t, x, h], i) => `<li class="${done.has(i) ? "ok" : ""}"><span class="pt-n">${done.has(i) ? "✓" : i + 1}</span><div><a href="${h}"><strong>${esc(t)}</strong></a><p>${esc(x)}</p></div><button type="button" class="btn ghost sm" data-ptdone="${p.id}|${i}" aria-pressed="${done.has(i)}">${done.has(i) ? "Done" : "Mark done"}</button></li>`).join("")}</ol>
+      <section class="quiz" id="quiz" aria-labelledby="qz-h"><h2 id="qz-h">Check yourself: ${p.quiz.length} quick questions</h2>
+        <form data-quiz="${p.id}">${p.quiz.map(([q, opts, a, why], i) => { const order = opts.map((o, j) => j).sort((x, y) => ((x * 7 + i * 3) % 5) - ((y * 7 + i * 3) % 5)); return `<fieldset class="qz-q" data-a="${a}"><legend>${i + 1}. ${esc(q)}</legend>${order.map(j => `<label><input type="radio" name="q${i}" value="${j}"> ${esc(opts[j])}</label>`).join("")}<p class="qz-why" hidden>${esc(why)}</p></fieldset>`; }).join("")}
+        <p><button type="submit" class="btn">Check my answers</button> <span class="qz-score" aria-live="polite"></span></p></form></section>
+      ${(() => { const i = PATHS.indexOf(p), n = PATHS[i + 1]; return n ? `<p class="pt-next">Next path: <a href="#/paths/${n.id}">${esc(n.t)} →</a></p>` : ""; })()}
+    </article>`;
+  }
+  return `<section class="wrap page">
+    <p class="crumb"><a href="#/">Home</a></p>
+    <h1>Learning paths</h1>
+    <p class="lede">Short, ordered lessons that walk you through a subject using the pages already on Darshan. Tick off each step as you go, and end with a quick quiz. Your progress is kept in this browser.</p>
+    <div class="pt-grid">${PATHS.map(p => { const g = ptProg(p); return `<a class="pt-card" href="#/paths/${p.id}">${arch(p.em, p.col)}<span class="tile-dev" lang="hi">${esc(p.d)}</span><strong>${esc(p.t)}</strong><span class="pt-x">${esc(p.x)}</span><span class="pt-bar"><i style="width:${Math.round(g.done / g.of * 100)}%"></i></span><small>${g.done ? `${g.done} of ${g.of} done` : `${g.of} steps · ${p.quiz.length}-question quiz`}${g.quiz != null ? ` · quiz ${g.quiz}/${p.quiz.length}` : ""}</small></a>`; }).join("")}</div>
+  </section>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ptdone]"); if (!b) return;
+  const [id, i] = b.dataset.ptdone.split("|"); const all = ptGet(), s = all[id] || {done:[]}; const n = +i;
+  s.done = s.done.includes(n) ? s.done.filter(x => x !== n) : s.done.concat(n); all[id] = s; ptPut(all);
+  const y = window.scrollY; route(); window.scrollTo(0, y);
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest("[data-quiz]"); if (!f) return; e.preventDefault();
+  let ok = 0, n = 0;
+  f.querySelectorAll(".qz-q").forEach(q => { n++; const pick = q.querySelector("input:checked"), a = q.dataset.a; q.classList.remove("right", "wrong");
+    q.querySelectorAll("label").forEach(l => l.classList.toggle("is-a", l.querySelector("input").value === a));
+    if (pick && pick.value === a){ ok++; q.classList.add("right"); } else q.classList.add("wrong"); q.querySelector(".qz-why").hidden = false; });
+  f.querySelector(".qz-score").textContent = `${ok} of ${n} right${ok === n ? ". Excellent!" : ". The right answers are marked."}`;
+  const all = ptGet(), s = all[f.dataset.quiz] || {done:[]}; s.quiz = Math.max(s.quiz || 0, ok); all[f.dataset.quiz] = s; ptPut(all);
+});
+
+/* =================== Read aloud (the device's own voice) =================== */
+const SPK = {on:null};
+function speakBtn(key){ return "speechSynthesis" in window ? `<button type="button" class="btn ghost" data-speak="${key}">▶ Read aloud</button>` : ""; }
+function speakText(key){
+  const [k, id] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
+  if (k === "p" && PBY[id]) return PBY[id].x;
+  if (k === "g"){ const [c, v] = id.split("."); const x = gVerse(+c, v) || gVerse(+c, +v); return x ? x.t.join("\n") : ""; }
+  return "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-speak]"); if (!b || !("speechSynthesis" in window)) return;
+  const ss = window.speechSynthesis;
+  if (SPK.on === b){ ss.cancel(); return; }
+  ss.cancel();
+  const u = new SpeechSynthesisUtterance(speakText(b.dataset.speak).replace(/[॥।|]/g, ", "));
+  const vs = ss.getVoices(); const v = vs.find(x => /^sa/i.test(x.lang)) || vs.find(x => /^hi/i.test(x.lang)) || vs.find(x => /^mr/i.test(x.lang));
+  u.lang = v ? v.lang : "hi-IN"; if (v) u.voice = v; u.rate = 0.82;
+  const reset = () => { if (SPK.on){ SPK.on.textContent = "▶ Read aloud"; SPK.on = null; } };
+  u.onend = reset; u.onerror = reset;
+  reset(); SPK.on = b; b.textContent = "■ Stop";
+  ss.speak(u);
+});
+
 /* ---------- router ---------- */
 function route(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
@@ -5575,8 +5774,10 @@ function route(){
   else if (parts[0] === "relations") html = pageRelations(parts[1], parts[2]);
   else if (parts[0] === "search") html = pageSearch(parts.slice(1).join("/"));
   else if (parts[0] === "saved") html = pageSaved();
+  else if (parts[0] === "paths") html = pagePaths(parts[1]);
   else html = notFound();
   const main = $("#main");
+  if ("speechSynthesis" in window) try { speechSynthesis.cancel(); } catch (e) {}
   main.innerHTML = html;
   document.querySelectorAll(".nav a").forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   const act = document.querySelector(".nav a.on"); if (act && act.scrollIntoView) act.scrollIntoView({block:"nearest", inline:"center"});
