@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Darshan | Hindu Kosh — Hinduism, Bhagavad Gita &amp; Prayers</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/emblem-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7A1230"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Darshan">
 <meta name="description" content="Explore Darshan Hindu Kosh: Hindu deities, Bhagavad Gita, scriptures, festivals, yoga and Aarti Sangraha prayers in Sanskrit, Hindi and English.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://darshan-hindukosh.netlify.app/">
@@ -852,6 +852,38 @@ button.chip{ font:inherit; cursor:pointer; }
   .rv-card,.rv-sheet,.rv-node{ transition:none; }
   .rv-card{ opacity:1; transform:none; }
 }
+
+/* ---- batch 1: start paths, today panel, install ---- */
+.start{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; margin-top:1.2rem; }
+.st-card{ position:relative; display:flex; flex-direction:column; gap:.25rem; padding:1.1rem 1.2rem 1.2rem 5.2rem; min-height:7.5rem; border-radius:18px; text-decoration:none; color:var(--ink); border:1px solid var(--rule); background:var(--surface); transition:transform .25s, box-shadow .25s; }
+.st-card:hover,.st-card:focus-visible{ transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(122,18,48,.5); }
+.st-em{ position:absolute; left:1rem; top:1.1rem; width:3.4rem; height:3.4rem; }
+.st-k{ font-size:.85rem; color:var(--muted); }
+.st-card strong{ font-size:1.15rem; line-height:1.25; }
+.st-card span:last-child{ font-size:.92rem; color:var(--muted); }
+.st-a{ background:linear-gradient(135deg, color-mix(in srgb, #F29F05 14%, var(--surface)), var(--surface)); }
+.st-b{ background:linear-gradient(135deg, color-mix(in srgb, #C21E3A 12%, var(--surface)), var(--surface)); }
+.st-c{ background:linear-gradient(135deg, color-mix(in srgb, #2E8B57 13%, var(--surface)), var(--surface)); }
+.today{ margin-top:1.6rem; }
+.td-grid{ display:grid; grid-template-columns:1.1fr 1fr 1.1fr; gap:1rem; }
+.td-card{ display:flex; flex-direction:column; gap:.35rem; padding:1.1rem 1.2rem; border-radius:18px; border:1px solid var(--rule); background:var(--surface); color:var(--ink); text-decoration:none; }
+a.td-card:hover{ border-color:var(--accent); }
+.td-k{ font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.td-card strong{ font-size:1.35rem; line-height:1.2; }
+.td-dv{ font-family:var(--deva); color:var(--accent); }
+.td-s{ font-size:.88rem; color:var(--muted); }
+.td-today{ font-weight:700; color:#2E8B57; }
+.td-more{ margin-top:auto; font-size:.9rem; color:var(--accent); }
+.td-p{ background:radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #3E4FA0 16%, transparent), transparent 60%), var(--surface); }
+.td-f ul{ list-style:none; margin:.2rem 0 .3rem; padding:0; }
+.td-f li a{ display:flex; justify-content:space-between; gap:.6rem; padding:.45rem 0; border-bottom:1px dashed var(--rule); text-decoration:none; color:var(--ink); }
+.td-f li a:hover span{ color:var(--accent); }
+.td-f small{ color:var(--muted); white-space:nowrap; }
+.td-v{ background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, #F29F05 16%, transparent), transparent 60%), var(--surface); }
+.td-sa{ font-family:var(--deva); font-size:1.12rem; line-height:1.6; }
+.install-btn{ font:inherit; font-size:.85rem; font-weight:600; padding:.35rem .8rem; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; min-height:36px; }
+.foot-app{ font-size:.92rem; }
+@media (max-width:900px){ .start,.td-grid{ grid-template-columns:minmax(0, 1fr); } }
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -859,6 +891,7 @@ button.chip{ font:inherit; cursor:pointer; }
   <div class="wrap top-in">
     <a class="brand" href="#/" aria-label="Darshan, home"><span class="brand-mark"><img src="img/emblem-96.png" srcset="img/emblem-96.png 1x, img/emblem-192.png 2x" width="46" height="46" alt=""></span><span class="brand-words"><span class="brand-en">Darshan</span><span class="brand-dev" lang="sa">दर्शन</span></span><span class="brand-sub">Hinduism explained, with prayers and videos</span></a>
     <a class="icon-btn" href="#/search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+    <button type="button" class="install-btn" data-install hidden>Install app</button>
     <button id="theme" class="icon-btn" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </div>
   <nav class="nav" aria-label="Main">
@@ -909,6 +942,7 @@ button.chip{ font:inherit; cursor:pointer; }
     <div>
       <p>A non-profit guide. Illustrations are original drawings made for this site. Video links open YouTube searches; further reading links go to Wikipedia and other free sources. See <a href="#/sources">Sources and credits</a> for the texts, historians and data this site relies on.</p>
       <p style="display:flex;gap:1.2rem;flex-wrap:wrap"><a href="#/aarti">Aarti Saṅgraha</a><a href="#/gita">Gītā</a><a href="#/temples">Temples</a><a href="#/watch">Watch</a><a href="#/about">About Darshan</a><a href="#/sources">Sources and credits</a><a href="#/search/">Search</a></p>
+      <p class="foot-app"><strong>Use Darshan like an app.</strong> On iPhone, open this site in Safari, tap Share, then “Add to Home Screen”. On Android, open the Chrome menu and tap “Install app”. The Gītā and the prayers then work offline too.</p>
       <p>Technical problem, broken link or correction? Write to <a href="mailto:darshan.hindukosh@gmail.com?subject=Darshan%20website%3A%20technical%20issue">darshan.hindukosh@gmail.com</a>.</p>
     </div>
   </div>
@@ -4529,11 +4563,15 @@ function pageHome(){
       <p class="now-links"><a href="#/aarti/p/${p.id}">Open with transliteration and Hindi meaning</a>${ext(yt(p.q), "Listen", "listen")}</p>
     </aside>
   </section>
+  ${homeStart()}
+  ${homeToday()}
 
   <section class="wrap band" aria-labelledby="ex-h">
     <h2 id="ex-h" class="band-h">Explore</h2>
     <div class="sec-tiles">
       ${SECTIONS.map(s => `<a class="sec-tile" href="#/${s.id}">${arch(s.em, s.col)}<span class="tile-dev" lang="hi">${s.dev}</span><span class="tile-name">${s.name}</span><span class="tile-tag">${esc(s.blurb)}</span></a>`).join("")}
+      <a class="sec-tile" href="#/timeline">${arch("cycle","#1F4E8C")}<span class="tile-dev" lang="sa">कालनदी</span><span class="tile-name">River of Time</span><span class="tile-tag">Float from the dawn of creation through the four yugas to today, one glowing moment at a time.</span></a>
+      <a class="sec-tile" href="#/t/hindu-calendar">${arch("moon","#3E4FA0")}<span class="tile-dev" lang="sa">पञ्चाङ्ग</span><span class="tile-name">The Hindu calendar</span><span class="tile-tag">Learn to read a pañcāṅga from the basics, with today’s tithi and nakṣatra worked out live.</span></a>
       <a class="sec-tile" href="#/relations">${arch("family","#7A1230")}<span class="tile-dev" lang="hi">वंशावली</span><span class="tile-name">Relations</span><span class="tile-tag">Family trees of gods, sages and kings, including their lesser-known relatives. Double-click anyone to see their story and ancestry.</span></a>
       <a class="sec-tile" href="#/t/tantra">${arch("yantra","#6A1B9A")}<span class="tile-dev" lang="hi">तन्त्र</span><span class="tile-name">Tantra</span><span class="tile-tag">What Tantra really is, where you already meet it, and the common myths about it.</span></a>
       <a class="sec-tile" href="#/temples">${arch("temple","#C8702C")}<span class="tile-dev" lang="hi">मन्दिर</span><span class="tile-name">Temples of the world</span><span class="tile-tag">A globe of famous temples: zoom in, click one, and read who built it, when and why.</span></a>
@@ -4746,19 +4784,20 @@ function searchAll(q){
   };
 }
 function pageSearch(q){
-  const r = searchAll(q);
+  const r = searchAll(q), deep = searchDeepHtml(q);
   return `<section class="wrap page">
     <h1>Search</h1>
     <form class="search" role="search" onsubmit="event.preventDefault();location.hash='#/search/'+encodeURIComponent(this.q.value)"><label for="sq" class="vh">Search</label><input id="sq" name="q" type="search" value="${esc(q)}" autocomplete="off"><button type="submit">Search</button></form>
     ${q ? `<p class="fest-note">Choosing a name? <a href="#/names/${encodeURIComponent(q)}">Search baby names for “${esc(q)}”</a>.</p>` : ""}
     ${q ? `<p class="fest-note">Looking for a verse? <a href="#/gita/s/${encodeURIComponent(q)}">Search the 700 verses of the Bhagavad Gītā for “${esc(q)}”</a>.</p>` : ""}
-    ${!q ? `<p class="lede">Search across every topic, book, prayer, festival, scholar and person in the family trees.</p>` : (r.t.length + r.p.length + r.f.length + r.s.length + r.x.length + r.b.length === 0 ? `<p class="lede">Nothing matches “${esc(q)}”. Try a shorter word, or a spelling without accents, such as “ganesh” or “gita”.</p>` : `
+    ${!q ? `<p class="lede">Search across every topic, book, prayer, festival, scholar and person in the family trees.</p>` : (r.t.length + r.p.length + r.f.length + r.s.length + r.x.length + r.b.length === 0 ? (deep ? "" : `<p class="lede">Nothing matches “${esc(q)}”. Try a shorter word, or a spelling without accents, such as “ganesh” or “gita”.</p>`) : `
     ${r.t.length ? `<h2 class="band-h">Topics (${r.t.length})</h2><div class="tiles small">${r.t.map(tile).join("")}</div>` : ""}
     ${r.f.length ? `<h2 class="band-h">People in the family trees (${r.f.length})</h2><ul class="res-pr">${r.f.map(x => `<li><a href="#/relations/person/${x.id}"><span lang="sa">${esc(x.d)}</span><strong>${esc(x.n)}</strong> <span class="az-r">${esc(x.r)}</span></a></li>`).join("")}</ul>` : ""}
     ${r.b.length ? `<h2 class="band-h">Books in the library (${r.b.length})</h2><ul class="res-pr">${r.b.map(x => `<li><a href="#/scriptures/${x[0]}">${x[2] && x[2] !== x[1] ? `<span lang="${scriptLang(x[2])}">${esc(x[2])}</span>` : ""}<strong>${esc(x[1])}</strong> <span class="az-r">${esc(x[6])}</span></a></li>`).join("")}</ul>` : ""}
     ${r.x.length ? `<h2 class="band-h">Festivals and observances (${r.x.length})</h2><ul class="res-pr">${r.x.map(x => `<li><a href="#/festivals/${x[0]}"><strong>${esc(x[1])}</strong> <span class="az-r">${esc(x[3])}</span></a></li>`).join("")}</ul>` : ""}
     ${r.s.length ? `<h2 class="band-h">Scholars and scientists (${r.s.length})</h2><ul class="res-pr">${r.s.map(x => `<li><a href="#/learning/${x[0]}"><strong>${esc(x[1])}</strong> <span class="az-r">${esc(x[3])}</span></a></li>`).join("")}</ul>` : ""}
     ${r.p.length ? `<h2 class="band-h">Prayers (${r.p.length})</h2><ul class="res-pr">${r.p.map(p => `<li><a href="#/aarti/p/${p.id}"><span lang="hi">${esc(p.d)}</span><strong>${esc(p.t)}</strong></a></li>`).join("")}</ul>` : ""}`)}
+    ${deep}
   </section>`;
 }
 function pageAbout(){
@@ -5258,6 +5297,169 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-pjnow]")){ P_T = null; panchRefresh(); return; }
   const s = e.target.closest("[data-pjstep]"); if (s){ P_T = (P_T || Date.now()) + +s.dataset.pjstep * 86400000; panchRefresh(); }
 });
+
+/* =================== Festival dates: worked out ahead from the pañcāṅga engine =================== */
+let FD = null;
+const FD_MN = P_MONTH.map(m => m[0]);
+const fdRasi = t => Math.floor(PJ.norm(PJ.sun(PJ.jd(t)) - PJ.ayan(PJ.jd(t))) / 30);
+function fdBuild(){
+  if (FD) return FD;
+  const d0 = new Date(); d0.setHours(6, 30, 0, 0);
+  const start = d0.getTime() - 2 * 86400000, N = 420;
+  const nm = []; let x = PJ.seek(start - 33 * 86400000, 0, 1);
+  while (x < start + (N + 35) * 86400000){ nm.push(x); x = PJ.seek(x + 5 * 86400000, 0, 1); }
+  const lun = nm.slice(0, -1).map((t, i) => { const r0 = fdRasi(t), r1 = fdRasi(nm[i + 1]); return {s:t, e:nm[i + 1], m:(r0 + 1) % 12, adh:r0 === r1}; });
+  const days = [];
+  for (let i = 0; i < N; i++){
+    const dd = new Date(d0); dd.setDate(d0.getDate() - 2 + i); const t = dd.getTime();
+    const ti = Math.floor(PJ.elong(t) / 12), L = lun.find(l => t >= l.s && t < l.e); if (!L) continue;
+    days.push({t, ti, am:L.m, adh:L.adh, pm:ti >= 15 ? (L.m + 1) % 12 : L.m});
+  }
+  /* saṅkrāntis: exact moment the Sun enters each rāśi */
+  const sank = [];
+  for (let i = 1; i < days.length; i++){
+    const a = days[i - 1].t, b = days[i].t;
+    if (fdRasi(a) !== fdRasi(b)){ let lo = a, hi = b; for (let k = 0; k < 22; k++){ const m = (lo + hi) / 2; if (fdRasi(m) === fdRasi(a)) lo = m; else hi = m; } sank.push({t:hi, r:fdRasi(b)}); }
+  }
+  FD = {days, sank, lun, today:new Date(new Date().setHours(0, 0, 0, 0)).getTime()};
+  return FD;
+}
+function festRule(r){
+  let s = r[3], off = 0;
+  if (s.startsWith("The day after ")){ off = 1; s = s.slice(14); }
+  let m = s.match(/^(\S+) (Śukla|Kṛṣṇa) (\d+)/);
+  if (m && FD_MN.includes(m[1])) return {mo:FD_MN.indexOf(m[1]), ti:m[2] === "Śukla" ? +m[3] - 1 : 14 + +m[3], off};
+  m = s.match(/^(\S+) (Pūrṇimā|Amāvasyā)/);
+  if (m && FD_MN.includes(m[1])) return {mo:FD_MN.indexOf(m[1]), ti:m[2] === "Pūrṇimā" ? 14 : 29, off};
+  if (r[0] === "makar-sankranti" || r[0] === "pongal") return {sank:9};
+  m = s.match(/^(Meṣa|Kanyā|Karka|Dhanu|Makara) Saṅkrānti/); if (m) return {sank:P_RASI.indexOf(m[1])};
+  return null;
+}
+const fdDay = t => new Date(new Date(t).setHours(0, 0, 0, 0)).getTime();
+const FD_HOUR = {"holika-dahan":19.5, "holi":19.5, "diwali":19.5, "maha-shivaratri":23.75, "janmashtami":23.9, "karva-chauth":20.5, "narasimha-jayanti":18.5};
+function festNext(r){
+  const R = festRule(r); if (!R) return null; const F = fdBuild();
+  if (R.sank != null){ const s = F.sank.find(x => x.r === R.sank && fdDay(x.t) >= F.today); return s ? fdDay(s.t) : null; }
+  const h = FD_HOUR[r[0]], D = F.days;
+  const monthOf = (ti, am) => ti >= 15 ? (am + 1) % 12 : am;
+  for (let i = 1; i < D.length; i++){
+    const d = D[i], p = D[i - 1], day = fdDay(d.t);
+    if (day + R.off * 86400000 < F.today) continue;
+    let hit = false;
+    if (h != null){
+      const hours = h < 21 ? [h - 1.75, h - 1, h] : [h];
+      hit = hours.some(hh => { const t = day + hh * 3600000, ti = Math.floor(PJ.elong(t) / 12), L = F.lun.find(l => t >= l.s && t < l.e);
+        return !!L && !L.adh && ti === R.ti && monthOf(ti, L.m) === R.mo; });
+    } else if (!d.adh){
+      hit = (d.ti === R.ti && d.pm === R.mo) || (d.ti === (R.ti + 1) % 30 && p.ti === (R.ti + 29) % 30 && !(R.ti === 29 ? p : d).adh && monthOf(R.ti, (R.ti === 29 ? p : d).am) === R.mo);
+    }
+    if (hit) return day + R.off * 86400000;
+  }
+  return null;
+}
+let FEST_UP = null;
+function festUpcoming(){
+  if (FEST_UP) return FEST_UP;
+  FEST_UP = FESTLIST.map(r => ({r, d:festNext(r)})).filter(x => x.d != null).sort((a, b) => a.d - b.d);
+  return FEST_UP;
+}
+function nextEkadashi(){
+  const F = fdBuild();
+  const d = F.days.find((x, i) => i > 0 && fdDay(x.t) >= F.today && (x.ti === 10 || x.ti === 25 || ((x.ti === 11 || x.ti === 26) && F.days[i - 1].ti === x.ti - 2)));
+  if (d && (d.ti === 11 || d.ti === 26)) d.pm = d.ti >= 15 ? d.pm : d.am;
+  return d ? {d:fdDay(d.t), paksha:d.ti >= 15 ? "Kṛṣṇa" : "Śukla", m:P_MONTH[d.pm][0]} : null;
+}
+const clip = (t, n) => t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n)).replace(/[,;:]$/, "") + "…";
+const fdFmt = d => new Date(d).toLocaleDateString(undefined, {weekday:"short", day:"numeric", month:"short"});
+const fdIn = d => { const n = Math.round((d - fdBuild().today) / 86400000); return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; };
+
+/* =================== Home: start-here paths and “Today on Darshan” =================== */
+function homeStart(){
+  const up = festUpcoming().find(x => x.r[5] === "great");
+  return `<section class="wrap start" aria-labelledby="st-h"><h2 id="st-h" class="vh">Where would you like to begin?</h2>
+    <a class="st-card st-a" href="#/t/dharma">${emblem("om", "st-em")}<span class="st-k">New to Hinduism?</span><strong>Start with the big ideas</strong><span>Dharma, karma, the self, and the paths to the divine, in plain words.</span></a>
+    <a class="st-card st-b" href="#/aarti">${emblem("diya", "st-em")}<span class="st-k">Looking for a prayer?</span><strong>Open the Aarti Saṅgraha</strong><span>Āratīs, mantras and ślokas in Sanskrit, with Hindi and English meanings.</span></a>
+    <a class="st-card st-c" href="${up ? `#/festivals/${up.r[0]}` : "#/festivals"}">${emblem("rangoli", "st-em")}<span class="st-k">What’s the next festival?</span><strong>${up ? esc(up.r[1]) : "Festivals through the year"}</strong><span>${up ? `${fdFmt(up.d)}, ${fdIn(up.d)}. Its story, rituals and prayers.` : "Stories, rituals and prayers for every festival."}</span></a>
+  </section>`;
+}
+function homeToday(){
+  const p = panchanga(Date.now()), F = fdBuild();
+  const pk = p.paksha ? "Kṛṣṇa" : "Śukla", v = P_VARA[p.vara];
+  const todays = festUpcoming().filter(x => x.d === F.today);
+  const next = festUpcoming().filter(x => x.d > F.today && (x.r[5] === "great" || x.r[5] === "vrata")).slice(0, 4);
+  const ek = nextEkadashi();
+  const pool = PRAYERS.filter(x => (x.cat || []).some(c => c === "wisdom" || c === "peace" || c === "study"));
+  const vd = pool[Math.floor(F.today / 86400000) % pool.length];
+  const vl = vd.x.split("\n").slice(0, 2);
+  return `<section class="wrap today" aria-labelledby="td-h">
+    <h2 id="td-h" class="band-h">Today on Darshan</h2>
+    <div class="td-grid">
+      <a class="td-card td-p" href="#/t/hindu-calendar">
+        <span class="td-k">${esc(new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}))}</span>
+        <strong>${pk} ${esc(p.tname[0])}</strong>
+        <span lang="hi" class="td-dv">${esc(P_MONTH[p.mi][1])} ${p.paksha ? "कृष्ण" : "शुक्ल"} ${esc(p.tname[1])} · ${esc(v[1])}</span>
+        <span class="td-s">Month: ${esc(P_MONTH[p.mi][0])} (amānta) · ${esc(P_MONTH[p.purnimanta][0])} (pūrṇimānta). Moon in ${esc(P_NAK[p.nk])}.</span>
+        ${todays.length ? `<span class="td-today">Today: ${todays.map(x => esc(x.r[1])).join(", ")}</span>` : ""}
+        <span class="td-more">See today’s full pañcāṅga →</span>
+      </a>
+      <div class="td-card td-f">
+        <span class="td-k">Coming up</span>
+        <ul>${next.map(x => [x.d, x.r[0], x.r[1]]).concat(ek && !next.some(x => x.d === ek.d && /ekadashi|jayanti/.test(x.r[0])) ? [[ek.d, "ekadashi", `Ekādaśī (${ek.paksha})`]] : []).sort((a, b) => a[0] - b[0]).map(([d, id, n]) => `<li><a href="#/festivals/${id}"><span>${esc(n)}</span><small>${fdFmt(d)} · ${fdIn(d)}</small></a></li>`).join("")}</ul>
+        <span class="td-s">Dates are for your time zone, from the tithi at sunrise, and can differ by a day from India or your local temple.</span>
+      </div>
+      <a class="td-card td-v" href="#/aarti/p/${vd.id}">
+        <span class="td-k">Verse of the day</span>
+        <span class="td-sa" lang="sa">${vl.map(esc).join("<br>")}</span>
+        <span class="td-s">${esc(clip(vd.e.split("\n")[0], 170))}</span>
+        <span class="td-more">${esc(vd.t)} →</span>
+      </a>
+    </div>
+  </section>`;
+}
+
+/* =================== One search across everything =================== */
+let SX_WAIT = false;
+function searchLoadAll(){
+  const want = [];
+  if (!GITA && typeof loadGita === "function") want.push(loadGita());
+  if (!MANU) want.push(loadManu());
+  if (!RV.data) want.push(rvLoad());
+  if (!want.length || SX_WAIT) return;
+  SX_WAIT = true;
+  Promise.all(want.map(p => p && p.catch ? p.catch(() => {}) : p)).then(() => { SX_WAIT = false; if (location.hash.startsWith("#/search/")) route(); });
+}
+function searchDeep(q){
+  const fold = s => norm(s).replace(/sh/g,"s").replace(/ch/g,"c").replace(/aa/g,"a").replace(/ee/g,"i").replace(/oo/g,"u").replace(/w/g,"v").replace(/ri/g,"r").replace(/ṁ|ṃ/g,"m");
+  const qs = [fold(q).trim()];
+  if (/[ऀ-ॿ]/.test(q)) qs.push(fold(translit(q, "sa")).trim());
+  const hit = s => { const f = fold(s); return qs.some(n => n && f.includes(n)); };
+  const out = {g:[], m:[], tl:[]};
+  if (GITA) GITA.ch.forEach(c => c.vs.forEach(v => { if (out.g.length < 40 && (hit(v.e) || hit(v.t.join(" ")) || hit(translit(v.t.join(" "), "sa")) || (v.h && hit(v.h)))) out.g.push([c.n, v]); }));
+  if (MANU) MANU.ch.forEach(c => c.vs.forEach(v => { if (out.m.length < 40 && (hit(v.en) || hit(v.ia.join(" ")) || hit(v.sa.join(" ")))) out.m.push([c.n, v]); }));
+  if (RV.data) out.tl = RV.data.events.filter(e => hit(e.t) || hit(e.d) || hit(e.x) || hit(e.w) || hit(e.h));
+  return out;
+}
+function searchDeepHtml(q){
+  if (!q) return "";
+  searchLoadAll();
+  const r = searchDeep(q), loading = !GITA || !MANU || !RV.data;
+  const tl = r.tl.length ? `<h2 class="band-h">On the River of Time (${r.tl.length})</h2><ul class="res-pr">${r.tl.map(e => `<li><a href="#/timeline/${e.id}"><span lang="sa">${esc(e.d)}</span><strong>${esc(e.t)}</strong><small>${esc(e.p || RV.data.reaches.find(x => x.id === e.r).t)}</small></a></li>`).join("")}</ul>` : "";
+  const g = r.g.length ? `<h2 class="band-h">Bhagavad Gītā verses (${r.g.length}${r.g.length === 40 ? "+" : ""})</h2><ul class="g-hits">${r.g.slice(0, 12).map(([c, v]) => `<li><a href="#/gita/${c}/${v.v}"><span class="g-key-r">${c}.${v.v}</span><span class="g-hit-e">${esc(v.e.slice(0, 150))}${v.e.length > 150 ? "…" : ""}</span></a></li>`).join("")}</ul>${r.g.length > 12 ? `<p class="fest-note"><a href="#/gita/s/${encodeURIComponent(q)}">See all Gītā matches</a></p>` : ""}` : "";
+  const m = r.m.length ? `<h2 class="band-h">Manusmṛti verses (${r.m.length}${r.m.length === 40 ? "+" : ""})</h2><ul class="g-hits">${r.m.slice(0, 8).map(([c, v]) => `<li><a href="#/manusmriti/${c}/${v.x ? v.v + "m" : v.v}"><span class="g-key-r">${c}.${v.v}</span><span class="g-hit-e">${esc((v.en || "").slice(0, 150))}${(v.en || "").length > 150 ? "…" : ""}</span></a></li>`).join("")}</ul>${r.m.length > 8 ? `<p class="fest-note"><a href="#/manusmriti/s/${encodeURIComponent(q)}">See all Manusmṛti matches</a></p>` : ""}` : "";
+  return tl + g + m + (loading ? `<p class="fest-note">Also searching the Gītā, the Manusmṛti and the timeline…</p>` : "");
+}
+
+/* =================== Installable app =================== */
+let PWA_EVT = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); PWA_EVT = e; document.querySelectorAll("[data-install]").forEach(b => b.hidden = false); });
+window.addEventListener("appinstalled", () => { PWA_EVT = null; document.querySelectorAll("[data-install]").forEach(b => b.hidden = true); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-install]"); if (!b) return;
+  if (PWA_EVT){ PWA_EVT.prompt(); PWA_EVT.userChoice.finally(() => { PWA_EVT = null; b.hidden = true; }); }
+});
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|anthropic/.test(location.hostname)){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 
 /* ---------- router ---------- */
 function route(){
