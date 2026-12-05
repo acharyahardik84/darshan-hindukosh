@@ -680,6 +680,35 @@ button.chip{ font:inherit; cursor:pointer; }
 .nm-note{ margin:.45rem 0 0; font-size:.9rem; color:var(--muted); border-left:3px solid var(--marigold); padding-left:.55rem; }
 .nm-more{ text-align:center; }
 @media (max-width:900px){ .nm-tools{ grid-template-columns:1fr 1fr; } .nm-q{ grid-column:1 / -1; } }
+.pj{ margin:1.5rem 0 2rem; padding:1.4rem 1.4rem 1rem; border-radius:20px; border:1px solid var(--rule); background:linear-gradient(160deg, color-mix(in srgb, #3E4FA0 9%, var(--surface)), var(--surface) 60%); }
+.pj-top{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:flex-end; }
+.pj-top h2{ margin:0 0 .2rem; }
+.pj-sub{ margin:0; color:var(--muted); }
+.pj-ctl{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+.pj-ctl input{ font:inherit; font-size:1rem; padding:.45rem .6rem; border-radius:10px; border:1px solid var(--rule); background:var(--bg); color:var(--ink); min-height:44px; }
+.pj-body{ display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:1.4rem; margin-top:1.1rem; align-items:start; }
+.pj-fig{ margin:0; }
+.pj-dial{ width:100%; height:auto; color:var(--ink); }
+.pj-fig figcaption{ font-size:.85rem; color:var(--muted); margin-top:.3rem; }
+.pj-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap:.7rem; }
+.pj-card{ position:relative; padding:.75rem .9rem .8rem; border-radius:14px; background:var(--bg); border:1px solid var(--rule); }
+.pj-n{ position:absolute; top:.6rem; right:.75rem; margin:0; width:1.6rem; height:1.6rem; border-radius:50%; display:grid; place-items:center; font-size:.8rem; font-weight:700; background:#3E4FA0; color:#fff; }
+.pj-card h3{ margin:0 0 .25rem; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.pj-v{ margin:0; font-size:1.15rem; font-weight:700; line-height:1.3; }
+.pj-v small{ font-weight:400; font-size:.82rem; color:var(--muted); }
+.pj-dv{ margin:.1rem 0 0; font-family:var(--deva); color:var(--accent); }
+.pj-s{ margin:.35rem 0 0; font-size:.88rem; color:var(--muted); line-height:1.45; }
+.pj-more{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap:.2rem 1.2rem; margin:1.1rem 0 .4rem; }
+.pj-more div{ padding:.45rem 0; border-top:1px dashed var(--rule); }
+.pj-more dt{ font-size:.8rem; color:var(--muted); }
+.pj-more dd{ margin:.1rem 0 0; font-weight:600; }
+.pj-line{ margin:.8rem 0 .4rem; padding:.7rem .9rem; border-radius:12px; background:color-mix(in srgb, var(--accent) 8%, transparent); font-size:1.05rem; }
+.pj-k{ font-size:.85rem; color:var(--muted); }
+@media (max-width:720px){ .pj{ padding:1rem .9rem .8rem; } .pj-body{ grid-template-columns:minmax(0, 1fr); } .pj-fig{ max-width:300px; margin:0 auto; } }
+.vs-extra{ border-style:dashed; }
+.m-about h2{ margin-top:0; }
+.vs-list{ columns:2 18rem; column-gap:2rem; padding-left:1.6rem; margin:.6rem 0 0; }
+.vs-list li{ break-inside:avoid; margin:.15rem 0; }
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -1113,9 +1142,29 @@ sec:[
 ["Cyclical time","Where many traditions see time as a line from creation to an end, Hindu thought sees it as vast repeating cycles. Universes arise, flourish and dissolve, again and again, like the breathing in and out of God. The astronomer Carl Sagan remarked that Hindu cosmology is the only religious tradition whose time scales roughly match those of modern cosmology."],
 ["The four ages (yugas)","Each great cycle (mahāyuga) contains four ages, with dharma declining in each, like a bull standing on four, then three, two and finally one leg:\n- Satya (Kṛta) yuga: the age of truth, the longest and most virtuous.\n- Tretā yuga: the age of [[rama|Rāma]].\n- Dvāpara yuga: the age of [[krishna|Kṛṣṇa]] and the Mahābhārata.\n- Kali yuga: our present age of conflict, said to last 432,000 years. By tradition it began in 3102 BCE, when Kṛṣṇa left the world."],
 ["The Trimūrti","Three great functions of the divine are often personified as Brahmā who creates, [[vishnu|Viṣṇu]] who preserves, and [[shiva|Śiva]] who dissolves. Each major tradition sees its own supreme deity as the source of all three."],
-["The Hindu calendar","Festivals follow a lunisolar calendar of twelve months, each with a bright (waxing) and dark (waning) fortnight of fifteen lunar days (tithis). That is why [[diwali|Dīpāvalī]] or [[holi|Holī]] fall on different Western dates each year, while solar festivals such as [[makar-sankranti|Makar Saṅkrānti]] stay close to fixed dates."]],
+["The Hindu calendar","Festivals follow a lunisolar calendar of twelve months, each with a bright (waxing) and dark (waning) fortnight of fifteen lunar days (tithis). That is why [[diwali|Dīpāvalī]] or [[holi|Holī]] fall on different Western dates each year, while solar festivals such as [[makar-sankranti|Makar Saṅkrānti]] stay close to fixed dates. Learn to read one step by step, with today’s pañcāṅga worked out live: [[hindu-calendar|The Hindu calendar]]."]],
 v:[["Hindu cosmology and time","Hindu cosmology yugas kalpa explained"],["Carl Sagan on Hindu cosmology","Carl Sagan Cosmos Hindu cosmology"]],
-pr:["brahma-murari","dyauh-shanti"],r:["vishnu","shiva","puranas"]});
+pr:["brahma-murari","dyauh-shanti"],r:["hindu-calendar","vishnu","shiva","puranas"]});
+T({s:"hindu-calendar",c:"concepts",t:"The Hindu calendar: how to read a pañcāṅga",en:"Hindu calendar",d:"पञ्चाङ्ग",em:"moon",col:"#3E4FA0",
+tag:"Tithi, nakṣatra, months, the extra month and the eras, explained from the beginning, with today’s pañcāṅga worked out live",
+f:[["Five limbs","Tithi, vāra, nakṣatra, yoga, karaṇa"],["Lunar month","30 tithis, about 29½ days"],["Extra month","Adhika māsa, about every 32½ months"],["National calendar","Rashtriya Panchang, since 1957"]],
+sec:[
+["What is a pañcāṅga?","Pañcāṅga (panchang) means “five limbs”. A Hindu calendar tells you, for every day, five things worked out from the positions of the Sun and the Moon:\n- Tithi: the lunar day.\n- Vāra: the weekday.\n- Nakṣatra: the star the Moon is passing.\n- Yoga: a combined measure of Sun and Moon.\n- Karaṇa: half a tithi.\nFamilies use it to know when festivals and fasts such as [[fe:ekadashi|Ekādaśī]] fall, to choose days for weddings and [[samskaras|rites of passage]], and to time [[shraddha|śrāddha]] for the ancestors. The calendar is lunisolar: months follow the Moon, and an extra month is added now and then to keep the year in step with the Sun. The old astronomy behind it is in the [[surya-siddhanta|Sūrya Siddhānta]] and the [[b:vedanga-jyotisha|Vedāṅga Jyotiṣa]]."],
+["Step 1: the tithi, or lunar day","Each day the Moon pulls about 12° further ahead of the Sun. Every 12° of that gap is one tithi, so a lunar month (new moon to new moon) has 30 tithis in about 29½ days.\nThe Moon’s speed changes, so a tithi can last anywhere from about 19 to 26 hours, and tithis do not line up with midnight-to-midnight days. The rule is that the tithi current at sunrise (udaya tithi) gives its name to the whole day. A short tithi that begins after one sunrise and ends before the next is never “the tithi of the day” (kṣaya tithi); a long one can cover two sunrises (vṛddhi tithi).\nSome festivals look at a different moment: [[janmashtami|Janmāṣṭamī]] at midnight, Lakṣmī Pūjā on [[diwali|Dīpāvalī]] in the evening (pradoṣa). That is why printed calendars always give the time a tithi ends."],
+["Step 2: the bright and dark fortnights","Each lunar month has two halves (pakṣa):\n- Śukla pakṣa, the bright half: the Moon waxes, from the day after new moon to full moon. Its tithis are numbered 1 to 15, and the 15th is Pūrṇimā (full moon).\n- Kṛṣṇa pakṣa, the dark half (also called bahula or vadya): the Moon wanes. Its tithis are 1 to 14, and the last is Amāvasyā (new moon).\nCalendars often write this as “Śu. 11” or “Kṛ. 8” (in Hindi शु. and कृ., in Marathi and Gujarati “su.” and “va.”).\nTithis people watch for:\n- Caturthī (4th), for [[ganesh-chaturthi|Gaṇeśa]].\n- Ekādaśī (11th), the Viṣṇu fast, 24 times a year.\n- Trayodaśī (13th), the evening pradoṣa worship of Śiva.\n- Kṛṣṇa Caturdaśī (dark 14th), the monthly [[fe:masik-shivaratri|Śivarātri]].\n- Pūrṇimā, the full moon.\n- Amāvasyā, the new moon, for remembering the ancestors."],
+["Step 3: the twelve months, and why North and South disagree","The months are named after the nakṣatra near which the Moon is full in that month: Citrā gives Caitra, Viśākhā gives Vaiśākha, and so on.\n- Caitra (March–April)\n- Vaiśākha (April–May)\n- Jyeṣṭha (May–June)\n- Āṣāḍha (June–July)\n- Śrāvaṇa (July–August)\n- Bhādrapada (August–September)\n- Āśvina (September–October)\n- Kārttika (October–November)\n- Mārgaśīrṣa (November–December)\n- Pauṣa (December–January)\n- Māgha (January–February)\n- Phālguna (February–March)\nThere are two ways to count a month:\n- Amānta, from new moon to new moon: Gujarat, Maharashtra, Goa, Karnataka, Andhra Pradesh and Telangana.\n- Pūrṇimānta, from full moon to full moon: most of North India.\nThe bright fortnight has the same month name in both systems; only the dark fortnight is named one month later in the North. So the night of Kṛṣṇa’s birth is “Bhādrapada Kṛṣṇa Aṣṭamī” in Mathurā and “Śrāvaṇa Kṛṣṇa Aṣṭamī” in Pune. It is the same night, and the festival falls on the same date. The live pañcāṅga below shows both names."],
+["Step 4: the extra month (adhika māsa)","Twelve lunar months come to about 354 days, eleven days short of the solar year. To catch up, an extra month is inserted roughly every 32½ months. The rule: a lunar month in which the Sun does not move into a new rāśi (no saṅkrānti) is repeated, and the first of the pair is the adhika (extra) month. It is also called Puruṣottama māsa or mala māsa.\nIn 2026 there was an Adhika Jyeṣṭha, from mid-May to mid-June, so two Jyeṣṭhas in a row. Weddings and new beginnings are usually avoided in an adhika month, while prayer, charity and reading scripture are encouraged. Very rarely a month is dropped instead (kṣaya māsa)."],
+["Step 5: nakṣatra, yoga and karaṇa","- Nakṣatra: the sky along the Moon’s path is divided into 27 “lunar mansions” of 13°20′ each, from Aśvinī to Revatī. The Moon spends about a day in each. Your birth nakṣatra is the one the Moon was in when you were born; each has syllables used to choose a baby’s name (see [[names|Baby names]]).\n- Yoga: add the positions of the Sun and the Moon and divide the circle into 27 parts, named Viṣkambha, Prīti, Āyuṣmān and so on to Vaidhṛti. A few, such as Vyatīpāta and Vaidhṛti, are traditionally avoided for new beginnings.\n- Karaṇa: half a tithi, so 60 in a month. Seven “movable” karaṇas repeat eight times and four “fixed” ones come once. One movable karaṇa, Viṣṭi (also called Bhadrā), is considered unlucky. That is why the rākhī at [[raksha-bandhan|Rakṣā Bandhan]] is tied only after Bhadrā ends."],
+["Step 6: vāra, the weekday","The seven days are named after the Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn: Ravivāra (Sunday), Somavāra, Maṅgalavāra, Budhavāra, Guruvāra, Śukravāra and Śanivāra. This is the same order as the English week. A Hindu day runs from sunrise to sunrise, so the hours before dawn still belong to the previous vāra. Many people link days with deities: Monday with Śiva, Tuesday and Saturday with Hanumān, Thursday with Viṣṇu and Bṛhaspati, Friday with the Goddess."],
+["The solar side: rāśis and saṅkrāntis","The Sun moves through the 12 rāśis (zodiac signs) in a year. Its entry into each one is a saṅkrānti. [[makar-sankranti|Makar Saṅkrānti]], when it enters Makara around 14 January, is the best known, and Uttarāyaṇa, the Sun’s “northward” half-year, is traditionally counted from it.\nTamil Nadu, Kerala, Odisha, Bengal, Assam and Punjab keep solar calendars, so their new years fall around 14 April, when the Sun enters Meṣa: [[fe:puthandu|Puthandu]], [[fe:vishu|Vishu]], [[fe:pohela-boishakh|Pohela Boishakh]] and [[fe:baisakhi|Baisakhi]].\nIndian calendars measure the zodiac against the fixed stars (nirayana), so their signs are now about 24° behind the Western ones; this gap is the ayanāṃśa. The year is also divided into six seasons (ṛtus), each of two months: Vasanta (spring), Grīṣma (summer), Varṣā (rains), Śarad (autumn), Hemanta (early winter) and Śiśira (late winter)."],
+["Years and eras (saṃvat)","- Vikram Saṃvat, counted from 57 BCE: April 2026 to March 2027 is VS 2083. It starts on Caitra Śukla Pratipadā, celebrated as [[fe:gudi-padwa|Gudi Padwa]] and [[fe:ugadi|Ugadi]]. In Gujarat the year starts instead on the day after Dīpāvalī ([[fe:bestu-varas|Bestu Varas]]).\n- Śaka Saṃvat, counted from 78 CE: 2026–27 is Śaka 1948. It is the basis of India’s official national calendar, in use since 1957.\n- Kali Yuga era, counted from 3102 BCE: 2026–27 is year 5127. See [[time-cosmos|Time and the cosmos]].\nMany calendars also name each year from a cycle of 60 (saṃvatsara), which repeats like the years of the Chinese calendar."],
+["How to read a calendar page, step by step","A typical day in a printed pañcāṅga or wall calendar reads something like this: “कार्तिक कृष्ण ११ · शुक्रवार · हस्त · आयुष्मान · बव · सूर्योदय 7:02” (Friday 4 December 2026, for Delhi). To read it:\n- Find the English date. The big number is the Gregorian date; the small one beside it is the tithi.\n- Read the month and fortnight: कार्तिक कृष्ण means the dark half of Kārttika, counted the amānta way. A North Indian (pūrṇimānta) calendar prints मार्गशीर्ष कृष्ण for the same day.\n- Read the tithi and its end time: “११ till 23:45” means Ekādaśī lasts until 11:45 pm, and then Dvādaśī begins. When a tithi ends after midnight, Indian calendars often write the time as 24:55 or 25:30, so it stays with the same sunrise-to-sunrise day.\n- Then the nakṣatra, yoga and karaṇa, often each with an end time.\n- Sunrise and sunset, sometimes moonrise, for the calendar’s home city.\n- Boxes for Rāhu kāla and auspicious muhūrtas.\n- Festivals, fasts and saints’ days for the day.\nAlways check which city a calendar was made for. A tithi changes at the same instant everywhere, but sunrise does not, so a festival can fall a day apart in India and in America. Use a pañcāṅga made for your own city."],
+["Muhūrta and the parts of the day","- Muhūrta: a period of 48 minutes. There are 30 muhūrtas from one sunrise to the next.\n- Brahma muhūrta: the period about 1½ hours before sunrise, valued for meditation and study.\n- Abhijit muhūrta: the period around midday, counted as good for most work.\n- Rāhu kāla: about an eighth of the daylight hours, at a different time on each weekday, which many people avoid for starting something new.\n- Choghaḍiyā: popular in Gujarat and Rajasthan, it divides the day and the night into eight parts each, labelled good or bad.\nThese are traditional practices; how much weight to give them is a matter of family and personal faith."],
+["Where to find a reliable pañcāṅga","- The Rashtriya Panchang, the national pañcāṅga of the Government of India, has been published since 1957 by the Positional Astronomy Centre of the India Meteorological Department, in 14 languages (see Read more).\n- Online calendars that compute everything for your own city, such as Drik Panchang.\n- Printed calendars such as Kalnirnay, and your local temple’s calendar, which also follow your community’s customs.\nThe live pañcāṅga on this page is a learning tool: it works the five limbs out from the Sun and Moon, and is accurate to within about half an hour. For rituals, follow a pañcāṅga made for your city and tradition."]],
+v:[["How to read a panchang","how to read panchang explained"],["Tithi, nakshatra, yoga, karana explained","tithi nakshatra yoga karana explained"],["Amanta and purnimanta months","amanta purnimanta calendar explained"],["Adhik maas explained","adhik maas explained why"]],
+read:[["Rashtriya Panchang (Positional Astronomy Centre, Government of India)","https://packolkata.imd.gov.in/"],["Drik Panchang: daily pañcāṅga for your city","https://www.drikpanchang.com/"]],
+pr:["brahma-murari"],r:["time-cosmos","surya-siddhanta","makar-sankranti","diwali"]});
+
 /* =================== FESTIVALS =================== */
 T({s:"diwali",c:"festivals",t:"Dīpāvalī",en:"Diwali",d:"दीपावली",em:"diyas",col:"#E8641B",
 tag:"The festival of lights",when:"Oct–Nov, Kārttika amāvasyā",
@@ -4440,6 +4489,7 @@ function pageTopic(slug){
         <p class="jump"><button type="button" class="btn" data-jump="watch">Watch videos</button>${prs.length?`<button type="button" class="btn ghost" data-jump="prayers">Prayers</button>`:""}</p>
       </div>
     </header>
+    ${t.s === "hindu-calendar" ? panchWidget() : ""}
     <div class="topic-grid">
       <div class="prose">${t.sec.map(([h, txt]) => `<section><h2>${esc(h)}</h2>${blocks(txt)}</section>`).join("")}</div>
       <aside class="side">
@@ -4710,6 +4760,140 @@ document.addEventListener("click", e => {
   const [c, i] = b.dataset.mcopy.split("|").map(Number); const x = MANU.ch[c-1].vs[i];
   const txt = `${x.sa.join("\n")}\n\n${x.ia.join("\n")}\n\n${x.en}\n\nManusmṛti ${c}.${x.v}`;
   try { navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }, () => {}); } catch (err) {}
+});
+
+/* ---------- Pañcāṅga: approximate sun and moon positions (after Meeus, low precision) ---------- */
+const PJ = {
+  rad: d => d * Math.PI / 180,
+  norm: a => ((a % 360) + 360) % 360,
+  jd: t => t / 86400000 + 2440587.5,
+  sun(jd){
+    const T = (jd - 2451545) / 36525, r = PJ.rad;
+    const L0 = 280.46646 + 36000.76983 * T, M = 357.52911 + 35999.05029 * T;
+    const C = (1.914602 - 0.004817 * T) * Math.sin(r(M)) + (0.019993 - 0.000101 * T) * Math.sin(r(2 * M)) + 0.000289 * Math.sin(r(3 * M));
+    return PJ.norm(L0 + C - 0.00569 - 0.00478 * Math.sin(r(125.04 - 1934.136 * T)));
+  },
+  moon(jd){
+    const T = (jd - 2451545) / 36525, r = PJ.rad, s = x => Math.sin(r(x));
+    const L = 218.3164477 + 481267.88123421 * T, D = 297.8501921 + 445267.1114034 * T, M = 357.5291092 + 35999.0502909 * T,
+      Mm = 134.9633964 + 477198.8675055 * T, F = 93.2720950 + 483202.0175233 * T;
+    return PJ.norm(L + 6.289 * s(Mm) + 1.274 * s(2 * D - Mm) + 0.658 * s(2 * D) + 0.214 * s(2 * Mm) - 0.186 * s(M) - 0.059 * s(2 * D - 2 * Mm)
+      - 0.057 * s(2 * D - M - Mm) + 0.053 * s(2 * D + Mm) + 0.046 * s(2 * D - M) + 0.041 * s(Mm - M) - 0.035 * s(D) - 0.031 * s(M + Mm)
+      - 0.015 * s(2 * F - 2 * D) + 0.011 * s(Mm - 4 * D));
+  },
+  ayan(jd){ return 23.853 + 0.0139667 * ((jd - 2451545) / 365.25); }, /* Lahiri (Chitrapaksha), approximate */
+  elong(t){ const j = PJ.jd(t); return PJ.norm(PJ.moon(j) - PJ.sun(j)); },
+  /* time (ms) when the moon–sun angle next / last equals target degrees */
+  seek(t, target, dir){
+    let d = PJ.norm(target - PJ.elong(t));
+    if (dir > 0){ if (d < 1e-6) d = 360; } else { d = d - 360; }
+    let x = t + d / 12.19 * 86400000;
+    for (let i = 0; i < 25; i++){
+      const delta = ((target - PJ.elong(x)) % 360 + 540) % 360 - 180;
+      const step = delta / 12.19 * 86400000; x += step; if (Math.abs(step) < 20000) break;
+    }
+    return x;
+  },
+
+};
+const P_TITHI = ["Pratipadā","Dvitīyā","Tṛtīyā","Caturthī","Pañcamī","Ṣaṣṭhī","Saptamī","Aṣṭamī","Navamī","Daśamī","Ekādaśī","Dvādaśī","Trayodaśī","Caturdaśī"];
+const P_TITHI_D = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पञ्चमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी"];
+const P_NAK = ["Aśvinī","Bharaṇī","Kṛttikā","Rohiṇī","Mṛgaśirā","Ārdrā","Punarvasu","Puṣya","Āśleṣā","Maghā","Pūrva Phalgunī","Uttara Phalgunī","Hasta","Citrā","Svātī","Viśākhā","Anurādhā","Jyeṣṭhā","Mūla","Pūrva Āṣāḍhā","Uttara Āṣāḍhā","Śravaṇa","Dhaniṣṭhā","Śatabhiṣā","Pūrva Bhādrapadā","Uttara Bhādrapadā","Revatī"];
+const P_YOGA = ["Viṣkambha","Prīti","Āyuṣmān","Saubhāgya","Śobhana","Atigaṇḍa","Sukarmā","Dhṛti","Śūla","Gaṇḍa","Vṛddhi","Dhruva","Vyāghāta","Harṣaṇa","Vajra","Siddhi","Vyatīpāta","Varīyān","Parigha","Śiva","Siddha","Sādhya","Śubha","Śukla","Brahma","Indra","Vaidhṛti"];
+const P_KAR = ["Bava","Bālava","Kaulava","Taitila","Gara","Vaṇija","Viṣṭi (Bhadrā)"];
+const P_VARA = [["Ravivāra","रविवार","Sunday","Sun"],["Somavāra","सोमवार","Monday","Moon"],["Maṅgalavāra","मङ्गलवार","Tuesday","Mars"],["Budhavāra","बुधवार","Wednesday","Mercury"],["Guruvāra","गुरुवार","Thursday","Jupiter"],["Śukravāra","शुक्रवार","Friday","Venus"],["Śanivāra","शनिवार","Saturday","Saturn"]];
+const P_RASI = ["Meṣa","Vṛṣabha","Mithuna","Karka","Siṃha","Kanyā","Tulā","Vṛścika","Dhanu","Makara","Kumbha","Mīna"];
+const P_MONTH = [["Caitra","चैत्र"],["Vaiśākha","वैशाख"],["Jyeṣṭha","ज्येष्ठ"],["Āṣāḍha","आषाढ़"],["Śrāvaṇa","श्रावण"],["Bhādrapada","भाद्रपद"],["Āśvina","आश्विन"],["Kārttika","कार्तिक"],["Mārgaśīrṣa","मार्गशीर्ष"],["Pauṣa","पौष"],["Māgha","माघ"],["Phālguna","फाल्गुन"]];
+const P_RTU = [["Vasanta","spring"],["Grīṣma","summer"],["Varṣā","monsoon"],["Śarad","autumn"],["Hemanta","pre-winter"],["Śiśira","winter"]];
+function panchanga(t){
+  const j = PJ.jd(t), ay = PJ.ayan(j), su = PJ.sun(j), mo = PJ.moon(j);
+  const sS = PJ.norm(su - ay), mS = PJ.norm(mo - ay), el = PJ.norm(mo - su);
+  const ti = Math.floor(el / 12), paksha = ti < 15 ? 0 : 1;
+  const tname = ti === 14 ? ["Pūrṇimā","पूर्णिमा"] : ti === 29 ? ["Amāvasyā","अमावस्या"] : [P_TITHI[ti % 15], P_TITHI_D[ti % 15]];
+  const tEnd = PJ.seek(t, (ti + 1) * 12 % 360, 1);
+  const k = Math.floor(el / 6);
+  const kar = k === 0 ? "Kiṃstughna" : k === 57 ? "Śakuni" : k === 58 ? "Catuṣpada" : k === 59 ? "Nāga" : P_KAR[(k - 1) % 7];
+  const nk = Math.floor(mS / (360 / 27)), yg = Math.floor(PJ.norm(sS + mS) / (360 / 27));
+  const prevNew = PJ.seek(t, 0, -1), nextNew = PJ.seek(t + 3600000, 0, 1);
+  const rasiAt = x => Math.floor(PJ.norm(PJ.sun(PJ.jd(x)) - PJ.ayan(PJ.jd(x))) / 30);
+  const r0 = rasiAt(prevNew), r1 = rasiAt(nextNew);
+  const mi = (r0 + 1) % 12; /* sun in Mīna (11) at the new moon → Caitra (0) */
+  const adhika = r0 === r1;
+  const purnimanta = paksha === 1 ? (mi + 1) % 12 : mi;
+  const d = new Date(t), y = d.getFullYear(), gm = d.getMonth();
+  const vs = y + ((gm <= 3 && mi >= 9) || (gm <= 3 && mi === 11) ? 56 : 57);
+  const saka = vs - 135;
+  const solar = Math.floor(sS / 30);
+  const nextSank = (() => { let x = t; const cur = solar; for (let i = 0; i < 40; i++){ x += 86400000; if (rasiAt(x) !== cur) break; } let lo = x - 86400000, hi = x; for (let i = 0; i < 20; i++){ const m = (lo + hi) / 2; if (rasiAt(m) !== cur) hi = m; else lo = m; } return hi; })();
+  const nextFull = PJ.seek(t, 180, 1);
+  return {el, sS, mS, ti, paksha, tname, tEnd, kar, nk, yg, mi, adhika, purnimanta, vs, saka, kali: vs + 3044, solar,
+    rtu: Math.floor(((solar + 1) % 12) / 2), uttar: solar >= 9 || solar <= 2, vara: d.getDay(), prevNew, nextNew, nextFull, nextSank};
+}
+
+const P_NAK_D = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+let P_T = null;
+const pOrd = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
+const pFmt = (t, o) => new Date(t).toLocaleString(undefined, o || {weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit"});
+function pDial(p){
+  const C = 120, R = 92, pt = (a, r) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)];
+  let segs = "";
+  for (let i = 0; i < 30; i++){
+    const a0 = i * 12, a1 = a0 + 12, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, R - 18), [x3, y3] = pt(a0, R - 18);
+    const lit = i < 15 ? 0.25 + 0.05 * i : 0.25 + 0.05 * (29 - i);
+    segs += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${R-18} ${R-18} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z" fill="${i < 15 ? "#F2C14E" : "#4B4E8C"}" fill-opacity="${lit.toFixed(2)}" stroke="${i === p.ti ? "#C21E3A" : "rgba(127,127,127,.35)"}" stroke-width="${i === p.ti ? 3 : 0.6}"/>`;
+    if (i % 5 === 4 || i === 0){ const [tx, ty] = pt(a0 + 6, R - 9); segs += `<text x="${tx.toFixed(1)}" y="${(ty + 3.5).toFixed(1)}" font-size="9" text-anchor="middle" fill="currentColor">${i < 15 ? i + 1 : i - 14}</text>`; }
+  }
+  const [mx, my] = pt(p.el, R + 13), [sx, sy] = pt(0, R + 13);
+  /* moon phase in the centre: lit fraction from the elongation */
+  const k = Math.cos(p.el * Math.PI / 180), r = 30, waxing = p.el < 180;
+  const rx = Math.abs(k) * r;
+  const lit = `M${C} ${C - r}A${r} ${r} 0 0 ${waxing ? 1 : 0} ${C} ${C + r}A${rx.toFixed(1)} ${r} 0 0 ${(k > 0) === waxing ? 0 : 1} ${C} ${C - r}Z`;
+  return `<svg class="pj-dial" viewBox="0 -16 240 262" role="img" aria-label="The Moon is ${Math.round(p.el)} degrees ahead of the Sun: tithi ${p.ti + 1} of 30">
+    ${segs}
+    <circle cx="${C}" cy="${C}" r="${r}" fill="#2A2B4A"/><path d="${lit}" fill="#F7F1DC"/>
+    <line x1="${C}" y1="${C}" x2="${sx}" y2="${sy}" stroke="#E8A317" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="${C}" y1="${C}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="${sx}" cy="${sy}" r="9" fill="#F5A623"/><text x="${sx}" y="${sy - 13}" font-size="10" text-anchor="middle" fill="currentColor">Sun</text>
+    <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="7" fill="#E9E4D0" stroke="#555" stroke-width=".8"/><text x="${mx.toFixed(1)}" y="${(my + (my > C ? 19 : -11)).toFixed(1)}" font-size="10" text-anchor="middle" fill="currentColor">Moon</text>
+  </svg>`;
+}
+function panchWidget(){
+  const t = P_T || Date.now(), p = panchanga(t);
+  const pk = p.paksha ? ["Kṛṣṇa","कृष्ण","dark half (waning)"] : ["Śukla","शुक्ल","bright half (waxing)"];
+  const tnum = p.paksha ? p.ti - 14 : p.ti + 1;
+  const mA = P_MONTH[p.mi], mP = P_MONTH[p.purnimanta], v = P_VARA[p.vara];
+  const loc = new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const card = (n, h, val, dev, sub) => `<div class="pj-card"><p class="pj-n">${n}</p><h3>${h}</h3><p class="pj-v">${val}</p>${dev ? `<p class="pj-dv" lang="sa">${dev}</p>` : ""}<p class="pj-s">${sub}</p></div>`;
+  return `<section class="pj" id="panch" aria-labelledby="pj-h">
+    <div class="pj-top"><div><h2 id="pj-h">Today’s pañcāṅga, worked out live</h2><p class="pj-sub">For the moment shown, in your own time zone. Change the date to see any day, past or future.</p></div>
+      <div class="pj-ctl"><label for="pjt" class="vh">Date and time</label><input id="pjt" type="datetime-local" value="${loc}"><button type="button" class="btn ghost" data-pjnow>Now</button><button type="button" class="btn ghost" data-pjstep="-1" aria-label="One day earlier">−1 day</button><button type="button" class="btn ghost" data-pjstep="1" aria-label="One day later">+1 day</button></div></div>
+    <div class="pj-body">
+      <figure class="pj-fig">${pDial(p)}<figcaption>The tithi is the Moon’s distance ahead of the Sun, counted in steps of 12°. The 15 gold segments are the bright fortnight, and the 15 blue ones are the dark fortnight. The red outline marks the current tithi.</figcaption></figure>
+      <div class="pj-cards">
+        ${card("1", "Tithi", `${pk[0]} ${p.tname[0]} <small>(${pk[2]}, day ${tnum})</small>`, `${pk[1]} ${p.tname[1]}`, `Ends ${pFmt(p.tEnd)}. The Moon is ${Math.round(p.el)}° ahead of the Sun.`)}
+        ${card("2", "Vāra", `${v[0]} <small>(${v[2]})</small>`, v[1], `The day of ${v[3]}. A vāra runs from sunrise to sunrise, so the hours before dawn belong to the day before.`)}
+        ${card("3", "Nakṣatra", P_NAK[p.nk], P_NAK_D[p.nk], `The Moon is in the ${pOrd(p.nk + 1)} of the 27 lunar mansions.`)}
+        ${card("4", "Yoga", P_YOGA[p.yg], "", `The ${pOrd(p.yg + 1)} of the 27 yogas, from the Sun and Moon positions added together.`)}
+        ${card("5", "Karaṇa", p.kar, "", p.kar.startsWith("Viṣṭi") ? "Bhadrā: traditionally avoided for new beginnings." : "Half of the current tithi.")}
+      </div>
+    </div>
+    <dl class="pj-more">
+      <div><dt>Month (amānta, as in Gujarat, Maharashtra and the South)</dt><dd>${p.adhika ? "Adhika " : ""}${mA[0]} <span lang="hi">${p.adhika ? "अधिक " : ""}${mA[1]}</span></dd></div>
+      <div><dt>Month (pūrṇimānta, as in most of North India)</dt><dd>${mP[0]} <span lang="hi">${mP[1]}</span></dd></div>
+      <div><dt>Season and half-year</dt><dd>${P_RTU[p.rtu][0]} (${P_RTU[p.rtu][1]}) · ${p.uttar ? "Uttarāyaṇa" : "Dakṣiṇāyana"}</dd></div>
+      <div><dt>Sun in (sidereal)</dt><dd>${P_RASI[p.solar]} · next saṅkrānti ${pFmt(p.nextSank, {day:"numeric", month:"short", year:"numeric"})}</dd></div>
+      <div><dt>Year</dt><dd>Vikram Saṃvat ${p.vs} · Śaka ${p.saka} · Kali ${p.kali}</dd></div>
+      <div><dt>Next full and new moon</dt><dd>Pūrṇimā ${pFmt(p.nextFull)} · Amāvasyā ${pFmt(p.nextNew)}</dd></div>
+    </dl>
+    <p class="pj-line"><span class="pj-k">As a printed calendar would put it:</span> <span lang="hi">${mA[1]} ${pk[1]} ${DDIG(tnum)} · ${v[1]} · ${P_NAK_D[p.nk]} नक्षत्र · विक्रम संवत् ${DDIG(p.vs)}</span></p>
+    <p class="fine">This is calculated from simplified formulas for the Sun and Moon (after Jean Meeus), with the Lahiri ayanāṃśa, so tithi times are accurate to within about half an hour. Festival dates depend on sunrise at your own location. For rituals, follow a pañcāṅga made for your city, such as the <a href="https://packolkata.imd.gov.in/" target="_blank" rel="noopener">Rashtriya Panchang</a> or <a href="https://www.drikpanchang.com/" target="_blank" rel="noopener">Drik Panchang</a>.</p>
+  </section>`;
+}
+function panchRefresh(){ const box = document.getElementById("panch"); if (box) box.outerHTML = panchWidget(); }
+document.addEventListener("change", e => { if (e.target.id === "pjt" && e.target.value){ const t = new Date(e.target.value).getTime(); if (!isNaN(t)){ P_T = t; panchRefresh(); } } });
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-pjnow]")){ P_T = null; panchRefresh(); return; }
+  const s = e.target.closest("[data-pjstep]"); if (s){ P_T = (P_T || Date.now()) + +s.dataset.pjstep * 86400000; panchRefresh(); }
 });
 
 /* ---------- router ---------- */
