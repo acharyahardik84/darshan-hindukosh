@@ -1098,6 +1098,18 @@ a.td-card:hover{ border-color:var(--accent); }
 .k3-stages-8 .k3-stage b{flex:none;width:2rem}
 .k3-go.k3-alt{font-size:clamp(13px,1.8vw,16px);padding:.45em 1.1em;background:rgba(255,241,214,.12);color:#FFF1D6;box-shadow:none;border:1.5px solid rgba(255,210,122,.6)}
 @media (max-width:640px){.k3-stages-8{grid-template-columns:repeat(4,minmax(0,1fr))}.k3-stages{grid-template-columns:1fr}.k3-stages-8 .k3-stage small{display:none}.k3-title h2{font-size:24px}.k3-title p{margin:.3em 0}}
+
+.k3-aim{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none;transition:border-color .15s,transform .15s;z-index:1}
+.k3-aim i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+.k3-aim::before,.k3-aim::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
+.k3-aim::before{left:50%;top:-10px;bottom:-10px;width:1.5px;margin-left:-.75px}
+.k3-aim::after{top:50%;left:-10px;right:-10px;height:1.5px;margin-top:-.75px}
+.k3-aim.ready{border-color:#FFD27A;transform:scale(.85)}
+.k3-aim.ready i{background:#FFD27A;box-shadow:0 0 10px #FFB040}
+.k3-meter{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(80%,420px);text-align:center;color:#FFF1D6}
+.k3-meter em{display:block;font-style:normal;font-weight:700;font-size:clamp(16px,2.6vw,24px);text-shadow:0 2px 0 #3a0a10}
+.k3-meter span{display:block;height:18px;border-radius:9px;background:rgba(20,8,24,.6);border:1.5px solid rgba(255,210,122,.7);overflow:hidden;margin:.4em 0}
+.k3-meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,#E8A317,#FFE08A)}
 </style>
 </head><body>
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
@@ -6338,7 +6350,7 @@ function gameAvatar(box, done){
 
 /* ---------- the Kids' corner pages ---------- */
 const KGAMES = [
-  {id:"arrow", t:"Arjuna’s Aim", d:"मत्स्य-भेद", em:"bow", col:"#7A1230", run:gameArrow, how:"Tap the game, or press Space, to shoot. Hit the eye of the turning fish when it reaches the top. From level 3 the target hides in clouds and you must aim by its reflection in the water, just as Arjuna did.", story:["#/timeline/draupadi", "Arjuna wins Draupadī"], best:"points"},
+  {id:"arrow", t:"Arjuna’s Aim", d:"मत्स्य-भेद", em:"bow", col:"#7A1230", run:gameArrow, three:true, how:"Three stages of archery: Droṇa’s test of the bird’s eye, Draupadī’s svayaṃvara where you aim by the fish’s reflection, and the charging boar on the mountain that brings Śiva himself.", story:["#/timeline/draupadi", "Arjuna wins Draupadī"], best:"points"},
   {id:"leap", t:"Hanumān’s Leap", d:"समुद्र-लङ्घन", em:"gada", col:"#C2571A", run:gameLeap, three:true, how:"Fly a hundred yojanas across the ocean to Laṅkā. Change lanes and fly high or low to dodge sea rocks, waves and storms, collect Rāma coins, and outwit Surasā and Siṃhikā on the way.", story:["#/timeline/lanka-leap", "Hanumān leaps to Laṅkā"], best:"points"},
   {id:"churn", t:"Churning the Ocean", d:"समुद्र-मन्थन", em:"kalash", col:"#1F4E8C", run:gameChurn, how:"Tap the left and right halves in turn (or ← and →) to pull Vāsuki and turn Mount Mandara. Keep a steady rhythm to raise all 13 treasures. When the hālāhala poison rises, tap Śiva (or Space) before the count runs out.", story:["#/timeline/kurma", "Kūrma: the churning of the ocean"], best:"points"},
   {id:"avatar", t:"The Ten Avatāras", d:"दशावतार", em:"chakra", col:"#2E7D32", run:gameAvatar, how:"The ten avatāras of Viṣṇu are shuffled. Tap one card, then another, to swap them. Put them in the traditional order from Matsya to Kalki in as few moves as you can.", story:["#/t/vishnu", "Viṣṇu and his avatāras"], best:"points"},
@@ -6370,7 +6382,7 @@ function kidsAfter(id){
   const start = () => {
     if (!g.three) return run2d();
     kgStop(); box.innerHTML = `<div class="k3-load"><span></span><p>Preparing the scene…</p></div>`;
-    import("./js/kids3d.js?v=6").then(m => {
+    import("./js/kids3d.js?v=7").then(m => {
       if (location.hash !== "#/kids/" + g.id) return;
       if (!m.webgl()) return run2d();
       KG.k3 = m; box.innerHTML = "";

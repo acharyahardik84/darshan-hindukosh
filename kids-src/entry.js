@@ -1,6 +1,7 @@
 import { runLeap } from "./leap.js";
 import { runChakra } from "./chakra.js";
-const GAMES = { leap: runLeap, cakra: runChakra };
+import { runArrow } from "./archery.js";
+const GAMES = { leap: runLeap, cakra: runChakra, arrow: runArrow };
 let cur = null;
 export function stop(){ if (cur){ try { cur.dispose(); } catch (e) {} cur = null; } }
 export function webgl(){ try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
