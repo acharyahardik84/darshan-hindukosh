@@ -36,7 +36,10 @@ function mkArrows(n){ const g = new THREE.Group(); const w = n * 3.4; for (let i
 function mkPeak(){ const g = new THREE.Group(); const h = rnd(9, 14); const m = ink(new THREE.ConeGeometry(2.1, h, 7), toon(0x6f7d8c), .05, g); m.position.y = h / 2; const s = ink(new THREE.ConeGeometry(1.15, h * .42, 7), toon(0xf4f8ff, { emissive: 0x303a48 }), .04, g); s.position.y = h * .79; return g; }
 function mkDrift(n){ const g = new THREE.Group(); const w = n * 3.4; for (let i = 0; i < n * 5; i++){ const r = rnd(1, 1.8); const m = ink(new THREE.SphereGeometry(r, 12, 10), toon(0xeef4ff, { emissive: 0x2a3340 }), .04, g); m.position.set(rnd(-w / 2, w / 2), rnd(0, 2.4), rnd(-1, 1)); } return g; }
 function mkHerbMountain(){ const g = new THREE.Group(); ink(new THREE.ConeGeometry(1.3, 1.8, 8), toon(0x6f7d8c), .03, g); const s = ink(new THREE.ConeGeometry(.6, .7, 8), toon(0xf4f8ff), .02, g); s.position.y = .62;
-  for (let i = 0; i < 9; i++){ const h = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), new THREE.MeshBasicMaterial({ color: [0x7dff9a, 0xffe36b, 0x9fd8ff][i % 3], toneMapped: false })); const a = i * .7; h.position.set(Math.cos(a) * .9, -.4 + (i % 3) * .25, Math.sin(a) * .9); g.add(h); } return g; }
+  for (let i = 0; i < 9; i++){ const h = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 6), new THREE.MeshBasicMaterial({ color: [0x7dff9a, 0xffe36b, 0x9fd8ff][i % 3], toneMapped: false })); const a = i * .7; h.position.set(Math.cos(a) * .9, -.4 + (i % 3) * .25, Math.sin(a) * .9); g.add(h); }
+  /* held mountain is see-through so Hanumān stays visible behind it */
+  g.traverse(o => { if (o.isMesh){ o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .32; o.material.depthWrite = false; } });
+  return g; }
 /* bosses */
 function mkSurasa(){ const g = new THREE.Group(), sk = toon(0x2f8f4a), bel = toon(0xd9d070), M = toon(0x7a0f1c, { emissive: 0x3a0008 });
   for (let i = 0; i < 9; i++){ const s = ink(new THREE.SphereGeometry(2.3 - i * .08, 18, 14), i % 2 ? sk : toon(0x267a3e), .06, g); s.position.set(Math.sin(i * .9) * 6, 1 + i * .55 - (i > 5 ? (i - 5) * 1.4 : 0), 6 + i * 3.2); }

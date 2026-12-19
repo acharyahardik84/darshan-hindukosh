@@ -6382,7 +6382,7 @@ function kidsAfter(id){
   const start = () => {
     if (!g.three) return run2d();
     kgStop(); box.innerHTML = `<div class="k3-load"><span></span><p>Preparing the scene…</p></div>`;
-    import("./js/kids3d.js?v=7").then(m => {
+    import("./js/kids3d.js?v=8").then(m => {
       if (location.hash !== "#/kids/" + g.id) return;
       if (!m.webgl()) return run2d();
       KG.k3 = m; box.innerHTML = "";
